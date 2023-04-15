@@ -5,11 +5,11 @@ Useful links
 
 [Z-Push Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap)
 
-[Z-Push Mailinglist](http://lists.inai.de/mailman/listinfo/z-push) (for Release announcements and feedback)
+[Z-Push Mailinglist]() (for Release announcements and feedback) broken link removed
 
-[Z-Push Subforum @ Kopano](https://forum.kopano.io/category/25/synchronising-mobile-devices-via-z-push) (For questions regarding all backends)
+[Z-Push Subforum @ Kopano](https://web.archive.org/web/20230319070637/https://forum.kopano.io/category/25/synchronising-mobile-devices-via-z-push) Internet Archive
 
-[Z-Push Subforum @ Zarafa](https://forums.zarafa.com/forumdisplay.php?75-Synchronising-(mobile)-devices-via-Z-Push) (For questions regarding all backends read-only!)
+[Z-Push Subforum @ Zarafa](https://web.archive.org/web/20161013125434/https://forums.zarafa.com/forumdisplay.php?75-Synchronising-%28mobile%29-devices-via-Z-Push) Internet Archive
 
 [General Information](https://kb.kopano.io/display/ZP/General+Information)
 
