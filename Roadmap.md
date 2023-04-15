@@ -33,3 +33,4 @@ For an overview about the issues, see the [Next Minor Release](https://kb.kopano
     Minimum PHP version 7.0 (question)
     Reduce static functions' calls
 
+<h2 id="Roadmap-BacklogHeader"><span id="Roadmap-Backlog" data-hasbody="false" data-macro-name="anchor"> </span>Backlog</h2><p>This is a collection of tickets we are aware of, want to fix them, but have no estimated timeframe.</p><p> </p><div class="jim-error-message jim-error-message-table conf-macro output-block" data-hasbody="false" data-macro-name="jira">
