@@ -3,7 +3,7 @@ Welcome to the Z-Push wiki!
 
 Useful links
 
-[Z-Push Roadmap](https://kb.kopano.io/display/ZP/Roadmap)
+[Z-Push Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap)
 
 [Z-Push Mailinglist](http://lists.inai.de/mailman/listinfo/z-push) (for Release announcements and feedback)
 
