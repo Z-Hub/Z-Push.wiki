@@ -11,7 +11,7 @@ Useful links
 
 [Z-Push Subforum @ Zarafa](https://web.archive.org/web/20161013125434/https://forums.zarafa.com/forumdisplay.php?75-Synchronising-%28mobile%29-devices-via-Z-Push) Internet Archive
 
-[Kopano Z-Push Wiki](https://kb.kopano.io/display/ZP/) [Internet Archive](https://web.archive.org/web/20230319070625/https://kb.kopano.io/display/ZP/) 
+[Kopano Z-Push Wiki](https://kb.kopano.io/display/ZP/) - [Internet Archive](https://web.archive.org/web/20230319070625/https://kb.kopano.io/display/ZP/) 
 
 [General Information](https://kb.kopano.io/display/ZP/General+Information)
 
