@@ -1,4 +1,4 @@
-[Changelog](https://kb.kopano.io/display/ZP/Changelog?src=contextnavpagetreemode)
+[Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog)
 
 [Compatibility](https://kb.kopano.io/display/ZP/Compatibility?src=contextnavpagetreemode)
 
