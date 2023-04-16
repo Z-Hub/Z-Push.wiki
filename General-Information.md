@@ -4,11 +4,11 @@
 
 [FAQ](https://github.com/Z-Hub/Z-Push/wiki/FAQ)
 
-[How to get the latest Z-Push code from GIT](https://kb.kopano.io/display/ZP/How+to+get+the+latest+Z-Push+code+from+GIT?src=contextnavpagetreemode)
+[How to get the latest Z-Push code from GIT](http://web.archive.org/web/20221207030752/https://kb.kopano.io/display/ZP/How+to+get+the+latest+Z-Push+code+from+GIT) (Internet Archive)
 
 [Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap)
 
-[Tarball signatures](https://kb.kopano.io/display/ZP/Tarball+signatures?src=contextnavpagetreemode)
+[Tarball signatures](http://web.archive.org/web/20230416015954/https://kb.kopano.io/display/ZP/Tarball+signatures)
 
 [Useful information when reporting issues](https://kb.kopano.io/display/ZP/Useful+information+when+reporting+issues?src=contextnavpagetreemode)
 
