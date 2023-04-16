@@ -1,6 +1,6 @@
 [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog)
 
-[Compatibility](https://kb.kopano.io/display/ZP/Compatibility?src=contextnavpagetreemode)
+[Compatibility](https://web.archive.org/web/20221207043445/https://kb.kopano.io/display/ZP/Compatibility) (Internet Archive) 
 
 [FAQ](https://kb.kopano.io/display/ZP/FAQ?src=contextnavpagetreemode)
 
