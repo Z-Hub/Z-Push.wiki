@@ -8,7 +8,7 @@
 
 [Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap)
 
-[Tarball signatures](http://web.archive.org/web/20230416015954/https://kb.kopano.io/display/ZP/Tarball+signatures)
+[Tarball signatures](http://web.archive.org/web/20230416015954/https://kb.kopano.io/display/ZP/Tarball+signatures) (Internet Archive)
 
 [Useful information when reporting issues](https://kb.kopano.io/display/ZP/Useful+information+when+reporting+issues?src=contextnavpagetreemode)
 
