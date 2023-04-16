@@ -13,7 +13,7 @@ Useful links
 
 [Kopano Z-Push Wiki](https://kb.kopano.io/display/ZP/) - [Internet Archive](https://web.archive.org/web/20230319070625/https://kb.kopano.io/display/ZP/) 
 
-[General Information](https://kb.kopano.io/display/ZP/General+Information)
+[General Information](https://github.com/Z-Hub/Z-Push/wiki/General-Information)
 
     [How to get the latest Z-Push code from GIT](https://kb.kopano.io/display/ZP/How+to+get+the+latest+Z-Push+code+from+GIT)
 
