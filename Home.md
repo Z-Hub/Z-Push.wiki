@@ -15,8 +15,8 @@ Useful links
 
 [General Information](https://github.com/Z-Hub/Z-Push/wiki/General-Information)
 
-    [How to get the latest Z-Push code from GIT](https://kb.kopano.io/display/ZP/How+to+get+the+latest+Z-Push+code+from+GIT)
+[How to get the latest Z-Push code from GIT](https://kb.kopano.io/display/ZP/How+to+get+the+latest+Z-Push+code+from+GIT)
 
 [Information for Z-Push developers](https://kb.kopano.io/display/ZP/Development)
 
-    [Community Developer Meetings](https://kb.kopano.io/display/ZP/Community+Developer+Meetings)
+[Community Developer Meetings](https://kb.kopano.io/display/ZP/Community+Developer+Meetings)
