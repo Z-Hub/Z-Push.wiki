@@ -1,7 +1,7 @@
 _**Work in progress**_
 _This page is functionality complete, but the functionality could be described more extensively._
 
-1. [General](https://kb.kopano.io/display/ZP/Webservice#Webservice-General)
+1. [General](#General)
     1. [How to use](https://kb.kopano.io/display/ZP/Webservice#Webservice-Howtouse)
 2. [Commands](https://kb.kopano.io/display/ZP/Webservice#Webservice-Commands)
     1. [WebserviceDevice](https://kb.kopano.io/display/ZP/Webservice#Webservice-WebserviceDevice)
@@ -24,12 +24,12 @@ _This page is functionality complete, but the functionality could be described m
         4. [Planned - Method: GetUserInfo() (Z-Push 2.5.0 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Planned-Method:GetUserInfo()(Z-Push2.5.0orhigher))
 3. [Example](https://kb.kopano.io/display/ZP/Webservice#Webservice-Example)
 
-General
+# General
 
 Certain administrative work can be triggered to Z-Push over a webservice functionality.
 
 These are a few tasks that can also be done via the z-push-admin tool, but not exclusively.
-How to use
+## How to use
 
 The call to Z-Push is analogue to the ActiveSync specification. To call a functionality, just build a soap request to the following URL:
 
@@ -43,46 +43,47 @@ https://<server>/Microsoft-Server-ActiveSync?Cmd=<command>&DeviceId=webservice&D
         ZPush::GetBackend()->Setup("SYSTEM", true);
         This command is documented to react as described in the interface description of the IBackend->Setup() method. For the above statement, this means if the authenticated user is considered "admin" or not.
 
-Commands
+# Commands
 
 The functionality exposed via the webservice is devided into these commands. Each command has an own authentication requirement.
 
  
-WebserviceDevice
+## WebserviceDevice
 
 This is intended to allow a user to perform certain actions on his own devices, like listing, re-synchronizing and execute a remote wipe. Per default the authenticated user and GET user should be the same.
 
 If this is not the case, the authenticated user needs to have "admin permissions" over the GET user, as described above.
-Method: ListDevicesDetails()
+### Method: ListDevicesDetails()
 
 Returns a list of all known devices of the GET user.
-Method: RemoveDevice($deviceId)
+### Method: RemoveDevice($deviceId)
 
 Remove all state data for a device of the GET user. The next time the device will connect it will be treated as a never seen before device. It must run through Provisioning before it is able to proceed.
-Method: WipeDevice($deviceId)
+### Method: WipeDevice($deviceId)
 
 Marks a device of the GET user to be remotely wiped. This is done via the Provisioning command and will require for the device to connect (once again) to the server to be executed.
-Method: ResyncDevice($deviceId)
+### Method: ResyncDevice($deviceId)
 
 Marks a device of the GET user for full re-synchronization. This is similar to RemoveDevice(), but e.g. Provisioning will not be required. Also the "first connection time" will be preserved in this case.
-Method: ResyncFolder($deviceId, $folderId) (Z-Push 2.2.6 or higher)
+### Method: ResyncFolder($deviceId, $folderId) (Z-Push 2.2.6 or higher)
 
 Marks a folder of a device of the GET user for re-synchronization. The folderids are available through the output of ListDeviceDetails().
-Method: GetDeviceDetails($deviceId, $withHierarchyCache) (Z-Push 2.3.6 or higher)
+### Method: GetDeviceDetails($deviceId, $withHierarchyCache) (Z-Push 2.3.6 or higher)
 
 Returns the details of a given deviceid of the Request::GetGETUser().
-Method SetDeviceOptions($deviceId, $filtertype) (Z-Push 2.4.0 or higher)
+### Method SetDeviceOptions($deviceId, $filtertype) (Z-Push 2.4.0 or higher)
 
 Sets device options of the Request::GetGETUser().
-Additional Folder for Users (Z-Push 2.3.x or higher)
-Method: AdditionalFolderList($deviceId)
+### Additional Folder for Users (Z-Push 2.3.x or higher)
+**Method: AdditionalFolderList($deviceId)**
 
 Returns a list of all additional folders of the given device and the GET user. It consists of the Name, Store, FolderID, FolderType and the nature (source) of the folder.
 
 Folders marked as "static" were configured in the "additional folders" section of the z-push configuration file, while "user" folders were created via this API and are available for edit/remove.
 
 "static" folders can not be edited via the API. Being listed here does not mean that they are visible on the device, because the user could not have sufficient permissions to access them. In this case, they are not visible on the device.
-Method: AdditionalFolderAdd($deviceId, $add_store, $add_folderid, $add_name, $add_type, $add_flags)
+
+**Method: AdditionalFolderAdd($deviceId, $add_store, $add_folderid, $add_name, $add_type, $add_flags)**
 
 Adds an additional folder to the given device and the GET user.
 The parameters are:
@@ -95,7 +96,8 @@ The parameters are:
     int $add_flags - Additional flags, like DeviceManager::FLD_FLAGS_REPLYASUSER (1)
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure (e.g. folder name or id are already in the list).
-Method: AdditionalFolderEdit($deviceId, $add_folderid, $add_name, $add_flags)
+
+**Method: AdditionalFolderEdit($deviceId, $add_folderid, $add_name, $add_flags)**
 
 Updates the name of an additional folder to the given device and the GET user.
 
@@ -107,7 +109,8 @@ Updates the name of an additional folder to the given device and the GET user.
 To update any value, both need to be provided and are saved. E.g. if you want to update the flags for an additional folder, the name has to be sent as well, because it will get overwritten. You should then get the list first and use the latest name from the list.
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure (e.g. new folder name is already in the list).
-Method: AdditionalFolderRemove($deviceId, $add_folderid)
+
+**Method: AdditionalFolderRemove($deviceId, $add_folderid)**
 
 Removes an additional folder from the given device and the GET user.
 
@@ -115,7 +118,8 @@ Removes an additional folder from the given device and the GET user.
     string $add_folderid - the folder id of the additional folder.
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure (e.g. folder id can not be found in the list).
-Method: AdditionalFolderSetList($deviceId, $set_store, $set_folders)
+
+**Method: AdditionalFolderSetList($deviceId, $set_store, $set_folders)**
 
 This method is available since Z-Push 2.3.4.
 
@@ -137,35 +141,40 @@ Sets a list of additional folders of one store to the given device and the Reque
         'flags' (int) Additional flags, like DeviceManager::FLD_FLAGS_SENDASOWNER
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure.
-WebserviceUsers
+
+## WebserviceUsers
 
 The access this functionality needs to be expressively granted via the z-push configuration, parameter ALLOW_WEBSERVICE_USERS_ACCESS. The default value is false.
 
 If the access is granted, the authenticated user needs to have "admin rights" as described in the How-to section above.
-Method: ListDevices()
+### Method: ListDevices()
 
 Returns a list of all known devices.
-Method: ListDevicesAndUsers()
+### Method: ListDevicesAndUsers()
 
 Returns a list of all known devices of the users.
-Method: ListDevicesDetails()
+### Method: ListDevicesDetails()
 
 Returns a list of all known devices with users and when they have been synchronized for the first time.
-WebserviceInfo (Z-Push 2.3.0 or higher)
-Method: ListUserFolders()
+## WebserviceInfo (Z-Push 2.3.0 or higher)
+### Method: ListUserFolders()
 
 Returns a list of folders of the Request::GetGETUser(). If the user has not enough permissions an empty result is returned.
-Method: About() (Z-Push 2.3.4 or higher)
+### Method: About() (Z-Push 2.3.4 or higher)
 
 Returns the Z-Push version.
-Method: GetSignatures() (Z-Push 2.3.5 or higher)
+### Method: GetSignatures() (Z-Push 2.3.5 or higher)
 
 Returns signatures saved for the Request::GetGETUser().
-Planned - Method: GetUserInfo() (Z-Push 2.5.0 or higher)
+### Planned - Method: GetUserInfo() (Z-Push 2.5.0 or higher)
 
 Returns information about the user's store: number of folders, store size, full name, email address.
 
 
-Example
+# Example
 
 The following small php script allows the listing, adding, editing and removing of an additional folder. The parameters (server, user, password, deviceid, foldername and folderid) need to be adjusted to match and be correct. Comment/Uncomment the command you want to execute.
+
+[soap-folders.php](https://kb.kopano.io/download/attachments/55148663/soap-folders.php?version=4&modificationDate=1474651581694&api=v2) - [Internet Archive](http://web.archive.org/web/20230430010433/https://kb.kopano.io/download/attachments/55148663/soap-folders.php?version=4&modificationDate=1474651581694&api=v2)
+
+[zpush-soap.php](https://kb.kopano.io/download/attachments/55148663/zpush-soap.php?version=1&modificationDate=1522930309226&api=v2) - [Internet Archive](http://web.archive.org/web/20230430010502/https://kb.kopano.io/download/attachments/55148663/zpush-soap.php?version=1&modificationDate=1522930309226&api=v2)
