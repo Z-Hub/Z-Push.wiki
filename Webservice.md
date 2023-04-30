@@ -2,27 +2,27 @@ _**Work in progress**_
 _This page is functionality complete, but the functionality could be described more extensively._
 
 1. [General](#General)
-    1. [How to use](https://kb.kopano.io/display/ZP/Webservice#Webservice-Howtouse)
-2. [Commands](https://kb.kopano.io/display/ZP/Webservice#Webservice-Commands)
-    1. [WebserviceDevice](https://kb.kopano.io/display/ZP/Webservice#Webservice-WebserviceDevice)
-        1. [Method: ListDevicesDetails()](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ListDevicesDetails())
-        2. [Method: RemoveDevice($deviceId)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:RemoveDevice($deviceId))
-        3. [Method: WipeDevice($deviceId)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:WipeDevice($deviceId))
-        4. [Method: ResyncDevice($deviceId)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ResyncDevice($deviceId))
-        5. [Method: ResyncFolder($deviceId, $folderId) (Z-Push 2.2.6 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ResyncFolder($deviceId,$folderId)(Z-Push2.2.6orhigher))
-        6. [Method: GetDeviceDetails($deviceId, $withHierarchyCache) (Z-Push 2.3.6 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:GetDeviceDetails($deviceId,$withHierarchyCache)(Z-Push2.3.6orhigher))
-        7. [Method SetDeviceOptions($deviceId, $filtertype) (Z-Push 2.4.0 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-MethodSetDeviceOptions($deviceId,$filtertype)(Z-Push2.4.0orhigher))        
-        8. [Additional Folder for Users (Z-Push 2.3.x or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-AdditionalFolderforUsers(Z-Push2.3.xorhigher))
-    2. [WebserviceUsers](https://kb.kopano.io/display/ZP/Webservice#Webservice-WebserviceUsers)
-        1. [Method: ListDevices()](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ListDevices())
-        2. [Method: ListDevicesAndUsers()](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ListDevicesAndUsers())
-        3. [Method: ListDevicesDetails()](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ListDevicesDetails().1)
-    3. [WebserviceInfo (Z-Push 2.3.0 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-WebserviceInfo(Z-Push2.3.0orhigher))
-        1. [Method: ListUserFolders()](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:ListUserFolders())
-        2. [Method: About() (Z-Push 2.3.4 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:About()(Z-Push2.3.4orhigher))
-        3. [Method: GetSignatures() (Z-Push 2.3.5 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Method:GetSignatures()(Z-Push2.3.5orhigher))
-        4. [Planned - Method: GetUserInfo() (Z-Push 2.5.0 or higher)](https://kb.kopano.io/display/ZP/Webservice#Webservice-Planned-Method:GetUserInfo()(Z-Push2.5.0orhigher))
-3. [Example](https://kb.kopano.io/display/ZP/Webservice#Webservice-Example)
+    1. [How to use](#How-to-use)
+2. [Commands](#Commands)
+    1. [WebserviceDevice](#WebserviceDevice)
+        1. [Method: ListDevicesDetails()](#Method-ListDevicesDetails)
+        2. [Method: RemoveDevice($deviceId)](#Method-RemoveDevicedeviceId)
+        3. [Method: WipeDevice($deviceId)](#Method-WipeDevicedeviceId)
+        4. [Method: ResyncDevice($deviceId)](#Method-ResyncDevicedeviceId)
+        5. [Method: ResyncFolder($deviceId, $folderId) (Z-Push 2.2.6 or higher)](#Method-ResyncFolderdeviceId-folderId-Z-Push-226-or-higher)
+        6. [Method: GetDeviceDetails($deviceId, $withHierarchyCache) (Z-Push 2.3.6 or higher)](#Method-GetDeviceDetailsdeviceId-withHierarchyCache-Z-Push-236-or-higher)
+        7. [Method SetDeviceOptions($deviceId, $filtertype) (Z-Push 2.4.0 or higher)](#Method-SetDeviceOptionsdeviceId-filtertype-Z-Push-240-or-higher)        
+        8. [Additional Folder for Users (Z-Push 2.3.x or higher)](#additional-folder-for-users-z-push-23x-or-higher)
+    2. [WebserviceUsers](#webserviceusers)
+        1. [Method: ListDevices()](#method-listdevices)
+        2. [Method: ListDevicesAndUsers()](#method-listdevicesandusers)
+        3. [Method: ListDevicesDetails()](#method-listdevicesdetails-1)
+    3. [WebserviceInfo (Z-Push 2.3.0 or higher)](#webserviceinfo-z-push-230-or-higher)
+        1. [Method: ListUserFolders()](#method-listuserfolders)
+        2. [Method: About() (Z-Push 2.3.4 or higher)](#method-about-z-push-234-or-higher)
+        3. [Method: GetSignatures() (Z-Push 2.3.5 or higher)](#method-getsignatures-z-push-235-or-higher)
+        4. [Planned - Method: GetUserInfo() (Z-Push 2.5.0 or higher)](#planned---method-getuserinfo-z-push-250-or-higher)
+3. [Example](#Example)
 
 # General
 
@@ -33,15 +33,15 @@ These are a few tasks that can also be done via the z-push-admin tool, but not e
 
 The call to Z-Push is analogue to the ActiveSync specification. To call a functionality, just build a soap request to the following URL:
 
-https://<server>/Microsoft-Server-ActiveSync?Cmd=<command>&DeviceId=webservice&DeviceType=webservice&User=<username>
+`https://<server>/Microsoft-Server-ActiveSync?Cmd=<command>&DeviceId=webservice&DeviceType=webservice&User=<username>`
 
-    The commands are structured into groups. See the available commands in the section below. 
-    Actions that are executed on a username will be executed for the User specified in the URL (GET user).
-    To authenticate, a username+password combination is required via [HTTP Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication).
-    The authentication username and URL (GET) user may differ, meaning that the authenticated user wishes to execute the action for the specified user in the URL.
-        In this case, the authenticated username must be determined as an "admin user". This is done via a call to the backend->Setup() method, like
-        ZPush::GetBackend()->Setup("SYSTEM", true);
-        This command is documented to react as described in the interface description of the IBackend->Setup() method. For the above statement, this means if the authenticated user is considered "admin" or not.
+* The commands are structured into groups. See the available commands in the section below. 
+* Actions that are executed on a username will be executed for the User specified in the URL (GET user).
+* To authenticate, a username+password combination is required via [HTTP Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication).
+* The authentication username and URL (GET) user may differ, meaning that the authenticated user wishes to execute the action for the specified user in the URL.
+    * In this case, the authenticated username must be determined as an "admin user". This is done via a call to the backend->Setup() method, like
+        `ZPush::GetBackend()->Setup("SYSTEM", true);`
+    * This command is documented to react as described in the interface description of the IBackend->Setup() method. For the above statement, this means if the authenticated user is considered "admin" or not.
 
 # Commands
 
@@ -88,12 +88,12 @@ Folders marked as "static" were configured in the "additional folders" section o
 Adds an additional folder to the given device and the GET user.
 The parameters are:
 
-    string $deviceId - device id the folder should be added to.
-    string $add_store - the store where this folder is located, e.g. "SYSTEM" (for public folder) or an username/email address.
-    string $add_folderid - the folder id of the additional folder.
-    string $add_name - the name of the addtional folder (has to be unique for all folders on the device).
-    string $add_type - AS foldertype of SYNC_FOLDER_TYPE_USER_*
-    int $add_flags - Additional flags, like DeviceManager::FLD_FLAGS_REPLYASUSER (1)
+* string $deviceId - device id the folder should be added to.
+* string $add_store - the store where this folder is located, e.g. "SYSTEM" (for public folder) or an username/email address.
+* string $add_folderid - the folder id of the additional folder.
+* string $add_name - the name of the addtional folder (has to be unique for all folders on the device).
+* string $add_type - AS foldertype of SYNC_FOLDER_TYPE_USER_*
+* int $add_flags - Additional flags, like DeviceManager::FLD_FLAGS_REPLYASUSER (1)
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure (e.g. folder name or id are already in the list).
 
@@ -101,10 +101,10 @@ The methods returns true if the operation succeeded, or a SoapFault with an exte
 
 Updates the name of an additional folder to the given device and the GET user.
 
-    string $deviceId - device id of where the folder should be updated.
-    string $add_folderid - the folder id of the additional folder.
-    string $add_name - the name of the additional folder (has to be unique for all folders on the device).
-    int $add_flags - Additional flags, like DeviceManager::FLD_FLAGS_REPLYASUSER (1)
+* string $deviceId - device id of where the folder should be updated.
+* string $add_folderid - the folder id of the additional folder.
+* string $add_name - the name of the additional folder (has to be unique for all folders on the device).
+* int $add_flags - Additional flags, like DeviceManager::FLD_FLAGS_REPLYASUSER (1)
 
 To update any value, both need to be provided and are saved. E.g. if you want to update the flags for an additional folder, the name has to be sent as well, because it will get overwritten. You should then get the list first and use the latest name from the list.
 
@@ -114,8 +114,8 @@ The methods returns true if the operation succeeded, or a SoapFault with an exte
 
 Removes an additional folder from the given device and the GET user.
 
-    string $deviceId - device id of where the folder should be removed.
-    string $add_folderid - the folder id of the additional folder.
+* string $deviceId - device id of where the folder should be removed.
+* string $add_folderid - the folder id of the additional folder.
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure (e.g. folder id can not be found in the list).
 
@@ -125,20 +125,14 @@ This method is available since Z-Push 2.3.4.
 
 Sets a list of additional folders of one store to the given device and the Request::GetGETUser(). If there are additional folders for this store, that are not in the list they will be removed.
 
-    string $deviceId - device id the folder should be added to.
-    string $set_store - the store where this folder is located, e.g. "SYSTEM" (for public folder) or an username/email address.
-
-    array $set_folders - a list of folders to be set for this user. Other existing additional folders (that are not in this list) will be removed. The list is an array containing folders, where each folder is an array with the following keys:
-
-        'folderid' (string) the folder id of the additional folder.
-
-        'parentid' (string) the folderid of the parent folder. If no parent folder is set or the parent folder is not defined, '0' (main folder) is used.
-
-        'name' (string) the name of the additional folder (has to be unique for all folders on the device).
-
-        'type' (string) AS foldertype of SYNC_FOLDER_TYPE_USER_*
-
-        'flags' (int) Additional flags, like DeviceManager::FLD_FLAGS_SENDASOWNER
+* string $deviceId - device id the folder should be added to.
+* string $set_store - the store where this folder is located, e.g. "SYSTEM" (for public folder) or an username/email address.
+* array $set_folders - a list of folders to be set for this user. Other existing additional folders (that are not in this list) will be removed. The list is an array containing folders, where each folder is an array with the following keys:
+    * 'folderid' (string) the folder id of the additional folder.
+    * 'parentid' (string) the folderid of the parent folder. If no parent folder is set or the parent folder is not defined, '0' (main folder) is used.
+    * 'name' (string) the name of the additional folder (has to be unique for all folders on the device).
+    * 'type' (string) AS foldertype of SYNC_FOLDER_TYPE_USER_*
+    * 'flags' (int) Additional flags, like DeviceManager::FLD_FLAGS_SENDASOWNER
 
 The methods returns true if the operation succeeded, or a SoapFault with an extensive error message in case of failure.
 
