@@ -1,3 +1,560 @@
+This is still a work in progress as the community evolves
+
+* [Z-Push on Ubuntu 22.04](#Z-Push-on-Ubuntu-2204)
+* [Z-Push on Zimbra 8.8.15 Rocky 8](#Z-Push-on-Zimbra-8815-Rocky-8)
+* [Prior to 2.7.0](#Prior-to-270)
+
+
+# Z-Push on Ubuntu 22.04
+
+## update packages
+
+```
+sudo apt update
+sudo apt -y upgrade
+```
+
+## install php and dependancies
+
+install php dependancies for z-push
+```
+sudo apt -y install php php-cli php-soap php-mbstring
+```
+
+
+install php dependancies for backends
+
+all backends
+```
+sudo apt -y install php-imap php-curl libawl-php php-curl php-xml php-ldap
+```
+
+or for the indivdual backends
+
+imap
+```
+sudo apt -y install php-imap
+```
+
+caldav
+```
+sudo apt -y install php-curl libawl-php
+```
+
+cardav
+```
+sudo apt -y install php-curl php-xml
+```
+
+ldap
+```
+sudo apt -y install php-ldap
+```
+
+
+## Download and setup Z-Push
+
+Create folder for log
+
+```
+sudo mkdir /var/lib/z-push /var/log/z-push
+sudo chmod 755 /var/lib/z-push /var/log/z-push
+```
+
+Find out the URL for the latest Z-Push from here: https://github.com/Z-Hub/Z-Push/releases/latest
+
+I used the latest version, 2.7.0 at the time. 
+Once you have the URL, go to your server, download extract and copy to /var/lib/z-push
+```
+wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.0.tar.gz
+tar xzvf z-push.tar.gz 
+sudo cp -r Z-Push-2.7.0/src/* /var/lib/z-push
+```
+
+or use git to get the latest 
+```
+git clone https://github.com/Z-Hub/Z-Push.git
+sudo cp -r Z-Push/src/* /var/lib/z-push
+```
+
+
+## PHP FPM for Nginx/Apache
+
+install PHP FPM for nginx
+```
+sudo apt -y install php-fpm
+```
+
+## Next Steps
+Installing and setup choice of web server, Apache, Nginx or other.
+Setup chosen backends.
+
+
+# Z-Push on Zimbra 8.8.15 Rocky 8
+
+*Note that this is intended to only up a dev environment on a single server* 
+
+adapted from [Stefan Seidel's Z-Push on Zimbra 8 post](http://www.stefanseidel.info/Z-Push_on_Zimbra_8)
+
+note please replace the below : 
+172.31.27.53 the local IP not needs to be updated with your eth0 IP.
+mail.z-pushtest.xyz is a test domain name that you must update with your own.
+Need A record and MX DNS entries for your domain name
+
+## update packages
+
+```
+sudo dnf update
+sudo dnf upgrade
+```
+
+
+## Remove Perl-5 and install Perl
+```
+rpm -qa | grep perl-5
+```
+```
+sudo dnf remove perl-5.26.3-422.el8.x86_64
+sudo dnf install perl
+```
+
+install perl packages for Zimbra Logger
+```
+sudo dnf config-manager --set-enabled powertools -y
+sudo dnf install epel-release -y
+sudo dnf update -y
+sudo dnf upgrade -y
+sudo dnf install perl-DateTime perl-TimeDate swatch perl-IO-stringy perl-MIME-Types perl-Unix-Syslog  perl-MIME-tools perl-Net-LibIDN perl-Net-Server zeromq -y
+sudo ln -sf /usr/share/perl5/vendor_perl/Swatch/ /usr/share/perl5/vendor_perl/Swatchdog
+```
+
+## set PHP to right version
+
+these steps already done but worth running anway
+```
+sudo dnf install epel-release -y
+sudo dnf update -y
+sudo dnf upgrade -y
+```
+
+install php dependancies
+```
+sudo dnf module enable php:7.4 -y
+sudo dnf install git php php-cli php-soap php-process php-mbstring -y
+```
+
+in case enabling 7.4 doesn't work
+```
+sudo dnf remove php*
+sudo dnf module reset php
+```
+
+## Install and Disable postfix
+
+need to test this step
+```
+sudo dnf install postfix
+sudo systemctl disable --now postfix
+```
+
+## Set hostname and hosts file
+
+```
+sudo hostname mail.z-pushtest.xyz
+sudo hostnamectl set-hostname mail.z-pushtest.xyz
+```
+
+insert line in to /etc/hosts
+```
+sudo vi /etc/hosts
+```
+```
+172.31.27.53  mail.z-pushtest.xyz  mail
+```
+
+## Install dnsmasq
+
+Partially taken from https://krypted.com/unix/quick-and-dirty-dnsmasq-install-on-ubuntu-18-04-on-aws-ec2-instances/
+
+Now that we’re there, let’s update the package repository to make sure we’re dealing with the latest and greatest recipes:
+```
+sudo dnf update
+```
+
+install dnsmasq
+```
+sudo dnf install dnsmasq
+```
+
+Now that we’ve done that, let’s go ahead and start our instance and clear out the default resolv.conf information. To do so, first we’ll stop system-resolved:
+```
+sudo systemctl stop systemd-resolved
+```
+
+Then we’ll disable it from starting back up in the future:
+```
+sudo systemctl disable systemd-resolved
+```
+
+edit /etc/resolv.conf
+```
+sudo vi /etc/resolv.conf
+```
+```
+search ap-southeast-2.compute.internal mail.z-pushtext.xyz
+nameserver 172.31.27.53
+```
+
+make file immutable so it can't be overwritten
+```
+sudo chattr +i /etc/resolv.conf
+```
+
+
+Append/insert intto /etc/dnsmasq.conf
+
+```
+sudo cp /etc/dnsmasq.conf /etc/dnsmasq.conf.old
+sudo rm /etc/dnsmasq.conf
+sudo vi /etc/dnsmasq.conf
+``` 
+```
+listen-address=::1,127.0.0.1,172.31.27.53
+interface=eth0,lo
+expand-hosts
+domain=mail.z-pushtest.xyz
+
+server=/mail.z-pushtest.xyz/172.31.27.53
+server=/27.31.172.in-addr.arpa/172.31.27.53
+
+server=172.31.0.2
+mx-host=mail.z-pushtest.xyz,mail.z-pushtest.xyz,10
+```
+
+Note: consider adding this afterwards -- shouldn't need this for single sub-domain setup
+```
+# mx-host=mail.z-pushtest.xyz,mail.z-pushtest.xyz,10
+```
+
+```
+sudo systemctl enable dnsmasq
+sudo systemctl start dnsmasq
+sudo systemctl status dnsmasq
+```
+
+restart the server 
+```
+sudo reboot
+```
+
+and check the following files haven't changed
+```
+cat /etc/hosts
+cat /etc/resolv.conf
+```
+
+and check the digs should all be pointing to 172.31.27.53
+```
+sudo dnf install bind-utils
+
+dig z-pushtest.xyz
+dig mail.z-pushtest.xyz
+dig z-pushtest.xyz mx
+```
+
+and check the digs externally resolve without errors
+```
+dig google.com
+```
+
+## Install Zimbra on Rocky 
+
+install wget
+```
+sudo dnf install wget
+```
+
+Download and extract files
+```
+wget https://files.zimbra.com/downloads/8.8.15_GA/zcs-8.8.15_GA_4362.RHEL8_64.20220721104405.tgz
+```
+```
+tar xzvf zcs-8.8.15_GA_4362.RHEL8_64.20220721104405.tgz
+```
+
+change Directory and run install.sh
+```
+cd zcs-8.8.15_GA_4362.RHEL8_64.20220721104405
+sudo ./install.sh
+```
+
+
+- Agree to license agreement: Y
+- Use Zimbra repo: Y
+- Install zimbra-* except for zimbra-dnscache: Y
+- Install zimbra-dnscache: N
+- The system will be modified: Y
+
+need to set admin password before continuing
+
+
+Main Menu disaplyed
+- Address unconfigured: 6 (Zimbra-Store)
+    - Select: 4 (Admin Password)
+    - Password: (copy suggested or create new)
+    - Select: r (return to prev menu)
+- Select from menu: a (apply config)
+- Save config: Y
+- Save config to file: (as suggested)
+- System will be modified: Y
+
+
+- Notify Zimbra of your installation? [Yes]: Y
+Notifying Zimbra of installation via http://www.zimbra.com/cgi-bin/notify.cgi?VER=8.8.15_GA_4362_RHEL8_64&MAIL=admin@z-pushtest.xyz
+
+ERROR: Notification failed
+
+- Configuration complete - press return to exit
+
+
+
+
+restart the server
+```
+sudo reboot
+```
+
+
+
+after reboot check status and start if need be
+```
+sudo -i -u zimbra /opt/zimbra/bin/zmcontrol status
+sudo -i -u zimbra /opt/zimbra/bin/zmcontrol start
+```
+
+if logger has problems starting try
+```
+sudo /opt/zimbra/libexec/zmfixperms
+sudo -i -u zimbra /opt/zimbra/bin/zmcontrol stop
+sudo -i -u zimbra /opt/zimbra/bin/zmcontrol start
+```
+
+
+
+
+
+
+
+
+
+
+
+## Z-Push on Zimbra 8.8.15 with Jetty
+
+from https://github.com/imanudin11/zcs-zpush#readme
+
+Install dependecies
+
+these steps already done but worth running anway
+```
+sudo dnf install epel-release -y
+sudo dnf update -y
+sudo dnf upgrade -y
+```
+
+install php dependancies
+```
+sudo dnf module enable php:7.4
+sudo dnf install git php php-cli php-soap php-process php-mbstring -y
+```
+
+in case enabling 7.4 doesn't work
+```
+sudo dnf remove php*
+sudo dnf module reset php
+```
+
+Clone repo
+
+```
+git clone https://github.com/imanudin11/zcs-zpush.git
+```
+
+Create folder for log
+
+```
+sudo mkdir /var/lib/z-push /var/log/z-push
+sudo chmod 755 /var/lib/z-push /var/log/z-push
+sudo chown zimbra:zimbra /var/lib/z-push /var/log/z-push
+```
+
+Save z-push folder on /opt/
+
+```
+cd zcs-zpush
+sudo cp -rvf z-push /opt/
+```
+
+Create symlink
+
+```
+sudo ln -sf /var/lib/z-push/src/ /opt/zimbra/jetty/webapps/z-push 
+```
+
+was `sudo ln -sf /opt/z-push /opt/zimbra/jetty/webapps/` 
+
+Save php script on /usr/bin
+
+```
+sudo cp php-cgi-fix.sh /usr/bin/php-cgi-fix.sh
+sudo chmod +x /usr/bin/php-cgi-fix.sh
+sudo /usr/bin/php-cgi-fix.sh
+```
+
+Change publicHostname domain on your Zimbra into localhost
+
+```
+sudo -u zimbra /opt/zimbra/bin/zmprov md z-pushtest.xyz zimbraPublicServiceHostname localhost
+sudo -u zimbra /opt/zimbra/bin/zmprov md z-pushtest.xyz zimbraPublicServiceProtocol https
+```
+
+Backup and replace jetty.xml.in
+
+```
+sudo cp /opt/zimbra/jetty/etc/jetty.xml.in /opt/zimbra/jetty/etc/jetty.xml.in.backup
+sudo cp jetty.xml.in-for-zcs-8815 /opt/zimbra/jetty/etc/jetty.xml.in
+sudo chown zimbra.zimbra /opt/zimbra/jetty/etc/jetty.xml.in
+```
+
+Replace php.ini
+
+```
+sudo cp /etc/php.ini /etc/php.ini.backup
+sudo cp php.ini-centos7 /etc/php.ini
+```
+
+Restart Zimbra Mailbox
+
+```
+sudo -u zimbra /opt/zimbra/bin/zmcontrol restart
+```
+
+For testing, please access https://z-pushtest.xyz/Microsoft-Server-ActiveSync from your browser. Or you can configure your mobile devices and ensure exchange as protocol
+
+
+## Upgrading Z-Push 
+
+The easy way to install Z-Push (support for ActiveSync) on Zimbra 8. It does not require additional servers. The installation happens on the Zimbra server where the Proxy is installed.
+
+## Preparation
+
+Find out the URL for the latest Z-Push from here: https://github.com/Z-Hub/Z-Push/releases/latest
+
+I used the latest version, 2.7.0 at the time. Once you have the URL, go to your zimbra server as root and type
+```
+wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.0.tar.gz
+```
+
+Now we create the Z-Push directory and unpack it there:
+```
+tar xzvf z-push.tar.gz 
+sudo cp -r Z-Push-2.7.0/src/* /opt/z-push
+```
+
+Now we need to get the Z-Push Zimbra Backend:
+```
+wget -O zpushzimbra.tar.gz https://sourceforge.net/projects/zimbrabackend/files/latest/download
+```
+
+and also extract it to the correct directory:
+```
+tar xzvf zpushzimbra.tar.gz
+sudo cp -r zimbra71/* /opt/z-push/backend/zimbra
+```
+
+
+## Configuration
+
+Now we need to configure Z-Push to use the Zimbra Backend. Edit the file */opt/z-push/config.php* and edit these two settings:
+
+```
+sudo vi /opt/z-push/config.php
+```
+
+- find the line `define('USE_CUSTOM_REMOTE_IP_HEADER', false);`
+    - change it to: `define('USE_CUSTOM_REMOTE_IP_HEADER',  'HTTP_X_FORWARDED_FOR');`
+
+- find the line: `define('BACKEND_PROVIDER', '');`
+    - change it to: `define('BACKEND_PROVIDER', 'BackendZimbra');`
+
+Now edit the file /opt/z-push/backend/zimbra/config.php
+```
+sudo vi /opt/z-push/backend/zimbra/config.php
+```
+
+- add a line with the text:  `define('ZIMBRA_URL', 'https://z-pushtest.xyz');`
+- adjust other settings as needed, first try it as it is
+
+Obviously replace *z-pushtest.xyz* with the address of your Zimbra installation.
+
+restart zimbra
+```
+sudo -u zimbra /opt/zimbra/bin/zmcontrol restart
+```
+
+
+# Setting up let's encrypt 
+
+```
+sudo dnf install -y python3 python3-virtualenv augeas-libs
+sudo python3 -m venv /opt/certbot/
+sudo /opt/certbot/bin/pip install --upgrade pip
+sudo /opt/certbot/bin/pip install certbot
+sudo ln -s /opt/certbot/bin/certbot /usr/local/sbin/certbot
+sudo /opt/certbot/bin/pip install pyOpenSSL==23.1.1
+sudo /usr/local/sbin/certbot certonly -d $(hostname --fqdn) --standalone --preferred-chain  "ISRG Root X1" --agree-tos --register-unsafely-without-email --key-type rsa
+```
+
+```
+sudo vi /usr/local/sbin/letsencrypt-zimbra
+```
+
+for z-pushtest.xyz
+```
+#!/bin/bash
+/usr/local/sbin/certbot certonly -d $(hostname --fqdn) --standalone -n --preferred-chain "ISRG Root X1" --agree-tos --register-unsafely-without-email --key-type rsa
+cp "/etc/letsencrypt/live/$(hostname --fqdn)/privkey.pem" /opt/zimbra/ssl/zimbra/commercial/commercial.key
+chown zimbra:zimbra /opt/zimbra/ssl/zimbra/commercial/commercial.key
+wget -O /tmp/ISRG-X1.pem https://letsencrypt.org/certs/isrgrootx1.pem.txt
+rm -f "/etc/letsencrypt/live/$(hostname --fqdn)/chainZimbra.pem"
+cd /etc/letsencrypt/live/$(hostname --fqdn)/
+awk '/-----BEGIN[[:space:]]CERTIFICATE-----/{x="chain.pem."++i;}{print > x;}' /etc/letsencrypt/live/$(hostname --fqdn)/chain.pem
+cp "/etc/letsencrypt/live/$(hostname --fqdn)/chain.pem.1" "/etc/letsencrypt/live/$(hostname --fqdn)/chainZimbra.pem"
+cat /tmp/ISRG-X1.pem >> "/etc/letsencrypt/live/$(hostname --fqdn)/chainZimbra.pem"
+chown zimbra:zimbra /etc/letsencrypt -R
+cd /tmp
+su zimbra -c '/opt/zimbra/bin/zmcertmgr deploycrt comm "/etc/letsencrypt/live/$(hostname --fqdn)/cert.pem" "/etc/letsencrypt/live/$(hostname --fqdn)/chainZimbra.pem"'
+rm -f "/etc/letsencrypt/live/$(hostname --fqdn)/chainZimbra.pem"
+```
+
+```
+sudo chmod +rx /usr/local/sbin/letsencrypt-zimbra
+sudo ln -s /usr/local/sbin/letsencrypt-zimbra /etc/cron.daily/letsencrypt-zimbra
+sudo /etc/cron.daily/letsencrypt-zimbra
+```
+
+
+restart zimbra
+```
+sudo -i -u zimbra /opt/zimbra/bin/zmcontrol restart
+```
+
+
+
+
+
+# Prior to 2.7.0 
+
 Until version 2.2.x Z-Push was officially only distributed as a tarball. This source tarball will be further maintained for Z-Push 2.3, but it's highly recommended to use the newly available repositories and packages instead. If you are looking for the tarball, scroll to the end of the page. Starting with Z-Push 2.4.0 there won't be tarball releases.
 # Repository
 
