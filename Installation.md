@@ -1,6 +1,7 @@
 This is still a work in progress as the community evolves
 
 * [Z-Push on Ubuntu 22.04](#Z-Push-on-Ubuntu-2204)
+* [Z-Push on Mail-in-a-Box](#Z-Push-on-Mail-in-a-Box)
 * [Z-Push on Zimbra 8.8.15 Rocky 8](#Z-Push-on-Zimbra-8815-Rocky-8)
 * [Prior to 2.7.0](#Prior-to-270)
 
@@ -88,6 +89,14 @@ sudo apt -y install php-fpm
 ## Next Steps
 Installing and setup choice of web server, Apache, Nginx or other.
 Setup chosen backends.
+
+
+# Z-Push on Mail-in-a-Box
+
+Mail-in-a-Box comes with Z-Push 2.7.0 (as at 8th Jul 2021)
+
+Installation instructions https://github.com/mail-in-a-box/mailinabox#installation
+Setup Guide https://mailinabox.email/guide.html
 
 
 # Z-Push on Zimbra 8.8.15 Rocky 8
