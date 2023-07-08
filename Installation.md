@@ -556,10 +556,10 @@ sudo -i -u zimbra /opt/zimbra/bin/zmcontrol restart
 # Prior to 2.7.0 
 
 Until version 2.2.x Z-Push was officially only distributed as a tarball. This source tarball will be further maintained for Z-Push 2.3, but it's highly recommended to use the newly available repositories and packages instead. If you are looking for the tarball, scroll to the end of the page. Starting with Z-Push 2.4.0 there won't be tarball releases.
-# Repository
+## Repository
 
 With the release of Z-Push 2.3 a public repository is available.
-## Stages
+### Stages
 
 There are different stages of packages available:
 final	stable	
@@ -586,7 +586,7 @@ These packages are not recommended for production use (unless you know exactly w
 Corresponds to the develop branch in GIT.
 
 
-## Distributions
+### Distributions
 
 The final repository contains builds for the following distributions/architectures:
 Debian 8.0	
@@ -699,7 +699,7 @@ Usage of repositories together with Zarafa/Kopano
 Even though the the Z-Push Kopano backend is included in all of the above repositories, this backend can only be used in distributions that are also supported by Kopano/Zarafa and therefore provide php-mapi package.
 
 
-## URL
+### URL
 
 The base URL of the repository is:
 
@@ -715,8 +715,8 @@ To find the correct URL for your distribution, access:
 https://download.kopano.io/zhub/z-push:/final/
 
 
-# Packages
-## Main packages
+## Packages
+### Main packages
 z-push-common	Core	-	Base components of Z-Push.
 z-push-config-apache	Config	Apache configuration	Installs the Z-Push alias in the apache configuration and restarts the webserver.
 z-push-config-nginx	Config	Nginx configuration	Add Nginx configuration file. Make sure you edit it to adapt your needs.
@@ -745,7 +745,7 @@ Migration script available in Tools. More information see State Machines.
 
 
 * GAB = Global Address Book.
-## Other Packages
+### Other Packages
 z-push-autodiscover	Autodiscover	To be installed on the Z-Push host with a main backend.
 z-push-kopano-gabsync	KOE GAB	Provides the GAB (Global Address Book) for the Kopano Outlook Extension. More information: Configuring GAB-Sync for Kopano OL Extension
 z-push-kopano-gab2contacts	Tool	Contains a script that synchronizes the GAB (Global Address Book) into any contacts folder (e.g. in the public folder). This script is also able to update these contacts (e.g. via a daily cron job). Introduced with Z-Push 2.3.5.
@@ -756,7 +756,7 @@ Installs the basic stack for Kopano (and ZCP). To run on apache install z-push-c
 Includes: z-push-common, z-push-backend-kopano, z-push-ipc-sharedmemory
 
 Please note the additional dependencies for the z-push-backend-kopano package mentioned in the table above.
-# Installation
+## Installation
 
 This will guide you through the basic installation on example of Kopano/Zarafa.
 
@@ -767,8 +767,8 @@ z-push-top and z-push-admin can be executed from any location (as root).
 The main directory is /usr/share/z-push, the configuration files are located in /etc/z-push.
 
 If you use Kopano on a different host or ZCP you need to adjust the MAPI_SERVER in /etc/z-push/kopano.conf.php to fit your environment.
-## Debian und Ubuntu based systems
-### Add repository
+### Debian und Ubuntu based systems
+#### Add repository
 
 First of all, the repository needs to be added to your distribution.
 
@@ -784,7 +784,7 @@ https://download.kopano.io/zhub/z-push:/final/
 Then, download the repository key and it to the keychain.
 
 `wget -qO - https://download.kopano.io/zhub/z-push:/final/Debian_8.0/Release.key | sudo apt-key add -`
-### Install packages from repository
+#### Install packages from repository
 
 Assuming that Apache is your webserver, run:
 
@@ -794,8 +794,8 @@ Then:
 
 `sudo apt-get install z-push-kopano z-push-config-apache`
 
-## RHEL based systems
-### Add repository
+### RHEL based systems
+#### Add repository
 
 First of all, the repository needs to be added to your distribution.
 
@@ -813,13 +813,13 @@ Update the package list:
 `yum update`
 
 **Note**: If you are using RHEL_6_PHP_56 or RHEL_7_PHP_56 repository and memcached for inter process communication, make sure you have [Remis repository](https://blog.remirepo.net/pages/Config-en) enabled.
-### Install packages from repository
+#### Install packages from repository
 
 Assuming that Apache is your webserver and you want to install basic Z-Push with the Kopano backend, run:
 
 `yum install z-push-common z-push-config-apache z-push-backend-kopano z-push-ipc-sharedmemory`
 
-## From Source
+### From Source
 
 If you really want to install from the source tarball, the download is available here: http://z-push.org/download/
 
@@ -827,20 +827,20 @@ For information on how to install from source, please consult the INSTALL file i
 
 Instead of using the tarball or packages you can also use Z-Push from our GIT. See [how to get the latest Z-Push code from GIT.]()
 
-# Speed optimizations
-## Opcache
+## Speed optimizations
+### Opcache
 
 Please check if your OS already has or is compatible with PHP opcache. This increases performance a lot as the PHP is compiled and cached. More information can be found here: https://kb.kopano.io/display/WIKI/Speeding+up+WebApp+and+Z-Push+with+PHP+opcache
 
 To check your opcache usage have a look at this script: https://github.com/rlerdorf/opcache-status
-## States
+### States
 
 The file state machine is used by default. It's the easiest to setup and fits most user profiles. As the states are just files they can easily be backup-ed and maintained. 
 
 There are a few downsides to the file state-machine, e.g. they are not clusterable. Some admins use NFS to share the states between several machines, which is required if you run several z-push systems and users can connect to any of them (like with a round-robin load balancer without session stickiness). NFS works but has some issues with stability. In this scenario we strongly recommend the usage of the sql state machine.
 
 More about state machines here: [State Machines]()
-## Inter process communication (IPC)
+### Inter process communication (IPC)
 
 By default Z-Push installs the shared-memory IPC provider. It's the easiest to setup and a well fit for the most installations.
 
