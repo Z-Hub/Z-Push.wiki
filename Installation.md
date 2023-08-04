@@ -93,7 +93,7 @@ Setup chosen backends.
 
 # Z-Push on Mail-in-a-Box
 
-Mail-in-a-Box comes with Z-Push 2.7.0 (as at 8th Jul 2021)
+Mail-in-a-Box comes with Z-Push 2.7.0 (as at 8th Jul 2023)
 
 Installation instructions https://github.com/mail-in-a-box/mailinabox#installation
 Setup Guide https://mailinabox.email/guide.html
