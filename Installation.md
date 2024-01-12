@@ -55,27 +55,27 @@ sudo apt -y install php-ldap
 
 ## Download and setup Z-Push
 
-Create folder for log
+Create folders for the Z-Push and the log
 
 ```
-sudo mkdir /var/lib/z-push /var/log/z-push
-sudo chmod 755 /var/lib/z-push /var/log/z-push
+sudo mkdir /usr/local/lib/z-push/ /var/log/z-push
+sudo chmod 755 /usr/local/lib/z-push/ /var/log/z-push
 ```
 
 Find out the URL for the latest Z-Push from here: https://github.com/Z-Hub/Z-Push/releases/latest
 
-I used the latest version, 2.7.0 at the time. 
+I used the latest version, 2.7.1 at the time. 
 Once you have the URL, go to your server, download extract and copy to /var/lib/z-push
 ```
-wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.0.tar.gz
+wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.1.tar.gz
 tar xzvf z-push.tar.gz 
-sudo cp -r Z-Push-2.7.0/src/* /var/lib/z-push
+sudo cp -r Z-Push-2.7.1/src/* /usr/local/lib/z-push/
 ```
 
 or use git to get the latest 
 ```
 git clone https://github.com/Z-Hub/Z-Push.git
-sudo cp -r Z-Push/src/* /var/lib/z-push
+sudo cp -r Z-Push/src/* /usr/local/lib/z-push/
 ```
 
 
