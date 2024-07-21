@@ -19,7 +19,7 @@ sudo apt -y upgrade
 
 install php dependancies for z-push
 ```
-sudo apt -y install php php-cli php-soap php-mbstring
+sudo apt -y install php php-cli php-soap php-mbstring php-curl php-intl
 ```
 
 
