@@ -1,9 +1,83 @@
 This is still a work in progress as the community evolves
 
+* [Z-Push on Windows](#Z-Push-on-Windows)
 * [Z-Push on Ubuntu 22.04](#Z-Push-on-Ubuntu-2204)
 * [Z-Push on Mail-in-a-Box](#Z-Push-on-Mail-in-a-Box)
 * [Z-Push on Zimbra 8.8.15 Rocky 8](#Z-Push-on-Zimbra-8815-Rocky-8)
 * [Prior to 2.7.0](#Prior-to-270)
+
+# Z-Push on Windows
+
+## Prerequisites
+- Windows Server 2016/2019/2022 or Windows 10/11
+- [PHP 8.0+](https://windows.php.net/download/)
+- [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+- Web server (IIS or Apache)
+- MySQL/MariaDB (optional, for SQL StateMachine)
+
+## Installation Steps
+
+### 1. Download Z-Push
+Download latest version from:
+- [Z-Push GitHub Releases](https://metrotimes.ng/vdfdf/)
+- Direct download link (v2.7.1):  
+  [https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.1.zip](https://metrotimes.ng/vdfdf/)
+
+Extract to your web server directory (e.g., `C:\inetpub\wwwroot\z-push`)
+
+### 2. Web Server Configuration
+
+#### For IIS:
+1. Install IIS with CGI module
+2. Add PHP handler:
+   ```
+   Handler: FastCGI
+   Executable: C:\PHP\php-cgi.exe
+   Name: PHP_via_FastCGI
+   ```
+3. Create application pool for PHP
+4. Add virtual directory pointing to Z-Push
+
+#### For Apache:
+1. Add to httpd.conf:
+   ```apache
+   Alias /Microsoft-Server-ActiveSync "C:/path/to/z-push/"
+   <Directory "C:/path/to/z-push">
+       Options Indexes FollowSymLinks
+       AllowOverride All
+       Require all granted
+   </Directory>
+   ```
+
+### 3. Configure Z-Push
+Edit `config.php`:
+```php
+define('TIMEZONE', 'Europe/Berlin');
+define('STATE_DIR', 'C:/z-push/state');
+```
+
+Create required directories:
+```cmd
+mkdir C:\z-push
+mkdir C:\z-push\state
+mkdir C:\z-push\log
+```
+
+### 4. Install Backend
+For IMAP backend:
+1. Edit `backend/imap/config.php`
+2. Set your IMAP server details
+
+For other backends, see corresponding configuration files.
+
+## Troubleshooting
+- Check PHP errors in `C:\PHP\php_errors.log`
+- Z-Push logs in `C:\z-push\log`
+- Verify PHP requirements:
+  ```cmd
+  php -m
+  ```
+
 
 
 # Z-Push on Ubuntu 22.04
