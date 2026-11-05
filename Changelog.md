@@ -91,6 +91,20 @@ Released April 2023. The first release of the community-maintained Z-Push on Git
 * CalDAV and CardDAV: `%l` (local part of the user name) in the path settings.
 * Fixes from the 2.6 series that were not released before, including ZP-1599, ZP-1609, ZP-1611, ZP-1612, ZP-1617, ZP-1621, ZP-1623, ZP-1625, ZP-1626, ZP-1441 and ZP-1645.
 
+# 2.6.4
+
+Released 29-07-2021
+
+[ZP-1619]()	
+Wrong organiser email
+
+[ZP-1632]()	
+Syntax error in Kopano backend 2.6.3
+IMPROVEMENTS	Summary
+
+[ZP-1616]()	
+Review PHP-MAPI classes
+
 # 2.6.3
 
 [ZP-1599]()	
@@ -125,16 +139,3 @@ IpcMemcachedProvider: Increase maxWaitCycles value
 [ZP-1624]()	
 1 year custom sync filter type support
 
-# 2.6.4
-
-Released 29-07-2021
-
-[ZP-1619]()	
-Wrong organiser email
-
-[ZP-1632]()	
-Syntax error in Kopano backend 2.6.3
-IMPROVEMENTS	Summary
-
-[ZP-1616]()	
-Review PHP-MAPI classes
