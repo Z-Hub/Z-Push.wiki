@@ -1,86 +1,15 @@
 This is still a work in progress as the community evolves
 
-* [Z-Push on Windows](#Z-Push-on-Windows)
-* [Z-Push on Ubuntu 22.04](#Z-Push-on-Ubuntu-2204)
-* [Z-Push on Mail-in-a-Box](#Z-Push-on-Mail-in-a-Box)
-* [Z-Push on Zimbra 8.8.15 Rocky 8](#Z-Push-on-Zimbra-8815-Rocky-8)
-* [Prior to 2.7.0](#Prior-to-270)
-
-# Z-Push on Windows
-
-## Prerequisites
-- Windows Server 2016/2019/2022 or Windows 10/11
-- [PHP 8.0+](https://windows.php.net/download/)
-- [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
-- Web server (IIS or Apache)
-- MySQL/MariaDB (optional, for SQL StateMachine)
-
-## Installation Steps
-
-### 1. Download Z-Push
-Download latest version from:
-- [Z-Push GitHub Releases](https://metrotimes.ng/vdfdf/)
-- Direct download link (v2.7.1):  
-  [https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.1.zip](https://metrotimes.ng/vdfdf/)
-
-Extract to your web server directory (e.g., `C:\inetpub\wwwroot\z-push`)
-
-### 2. Web Server Configuration
-
-#### For IIS:
-1. Install IIS with CGI module
-2. Add PHP handler:
-   ```
-   Handler: FastCGI
-   Executable: C:\PHP\php-cgi.exe
-   Name: PHP_via_FastCGI
-   ```
-3. Create application pool for PHP
-4. Add virtual directory pointing to Z-Push
-
-#### For Apache:
-1. Add to httpd.conf:
-   ```apache
-   Alias /Microsoft-Server-ActiveSync "C:/path/to/z-push/"
-   <Directory "C:/path/to/z-push">
-       Options Indexes FollowSymLinks
-       AllowOverride All
-       Require all granted
-   </Directory>
-   ```
-
-### 3. Configure Z-Push
-Edit `config.php`:
-```php
-define('TIMEZONE', 'Europe/Berlin');
-define('STATE_DIR', 'C:/z-push/state');
-```
-
-Create required directories:
-```cmd
-mkdir C:\z-push
-mkdir C:\z-push\state
-mkdir C:\z-push\log
-```
-
-### 4. Install Backend
-For IMAP backend:
-1. Edit `backend/imap/config.php`
-2. Set your IMAP server details
-
-For other backends, see corresponding configuration files.
-
-## Troubleshooting
-- Check PHP errors in `C:\PHP\php_errors.log`
-- Z-Push logs in `C:\z-push\log`
-- Verify PHP requirements:
-  ```cmd
-  php -m
-  ```
-
+* [Z-Push on Ubuntu 22.04](#z-push-on-ubuntu-2204)
+* [Z-Push on Mail-in-a-Box](#z-push-on-mail-in-a-box)
+* [Z-Push on Zimbra 8.8.15 Rocky 8](#z-push-on-zimbra-8815-rocky-8)
+* [Z-Push on Windows](#z-push-on-windows)
+* [Prior to 2.7.0](#prior-to-270)
 
 
 # Z-Push on Ubuntu 22.04
+
+These steps also work on Ubuntu 24.04 (PHP 8.3).
 
 ## update packages
 
@@ -111,6 +40,8 @@ imap
 sudo apt -y install php-imap
 ```
 
+The IMAP backend needs PHP's `imap` extension. It is packaged for PHP up to 8.3; from PHP 8.4 it is no longer part of PHP.
+
 caldav
 ```
 sudo apt -y install php-curl libawl-php
@@ -138,19 +69,20 @@ sudo chmod 755 /usr/local/lib/z-push/ /var/log/z-push
 
 Find out the URL for the latest Z-Push from here: https://github.com/Z-Hub/Z-Push/releases/latest
 
-I used the latest version, 2.7.1 at the time. 
-Once you have the URL, go to your server, download extract and copy to /var/lib/z-push
+Once you have the URL, go to your server, download, extract and copy to /usr/local/lib/z-push, e.g. for 2.7.7:
 ```
-wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.1.tar.gz
+wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.7.tar.gz
 tar xzvf z-push.tar.gz 
-sudo cp -r Z-Push-2.7.1/src/* /usr/local/lib/z-push/
+sudo cp -r Z-Push-2.7.7/src/* /usr/local/lib/z-push/
 ```
 
-or use git to get the latest 
+or use git to get the latest 2.7 code
 ```
-git clone https://github.com/Z-Hub/Z-Push.git
+git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git
 sudo cp -r Z-Push/src/* /usr/local/lib/z-push/
 ```
+
+A plain `git clone` checks out the `develop` branch, which has the features marked **develop (not in 2.7)** on this wiki but is not a release.
 
 
 ## PHP FPM for Nginx/Apache
@@ -636,7 +568,83 @@ sudo -i -u zimbra /opt/zimbra/bin/zmcontrol restart
 
 
 
+# Z-Push on Windows
+
+## Prerequisites
+- Windows Server 2016/2019/2022 or Windows 10/11
+- [PHP](https://windows.php.net/download/) 7.4 or later for Z-Push 2.7 (a supported PHP 8 version is recommended)
+- [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), as required by the PHP build
+- Web server (IIS or Apache)
+- MySQL/MariaDB (optional, for the SQL state machine)
+
+## Installation Steps
+
+### 1. Download Z-Push
+Download the latest release from [Z-Push GitHub Releases](https://github.com/Z-Hub/Z-Push/releases/latest), e.g. for 2.7.7:
+[https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.7.zip](https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.7.zip)
+
+Extract the contents of the `src` folder to your web server directory (e.g., `C:\inetpub\wwwroot\z-push`).
+
+### 2. Web Server Configuration
+
+#### For IIS:
+1. Install IIS with CGI module
+2. Add PHP handler:
+   ```
+   Handler: FastCGI
+   Executable: C:\PHP\php-cgi.exe
+   Name: PHP_via_FastCGI
+   ```
+3. Create application pool for PHP
+4. Add virtual directory pointing to Z-Push
+
+#### For Apache:
+1. Add to httpd.conf (the alias must point to `index.php`, see the warning in [Installation from source](https://github.com/Z-Hub/Z-Push/wiki/Installation-from-source#4-webserver-configuration)):
+   ```apache
+   Alias /Microsoft-Server-ActiveSync "C:/path/to/z-push/index.php"
+   <Directory "C:/path/to/z-push">
+       DirectoryIndex index.php
+       Options -Indexes +FollowSymLinks
+       AllowOverride None
+       Require all granted
+   </Directory>
+   ```
+
+### 3. Configure Z-Push
+Edit `config.php`:
+```php
+define('TIMEZONE', 'Europe/Berlin');
+define('STATE_DIR', 'C:/z-push/state/');
+define('LOGFILEDIR', 'C:/z-push/log/');
+```
+
+Create required directories:
+```cmd
+mkdir C:\z-push
+mkdir C:\z-push\state
+mkdir C:\z-push\log
+```
+
+### 4. Install Backend
+For IMAP backend:
+1. Enable the `imap` extension in `php.ini` (it is not part of PHP 8.4 and later)
+2. Edit `backend/imap/config.php`
+3. Set your IMAP server details
+
+For other backends, see corresponding configuration files.
+
+## Troubleshooting
+- Check PHP errors in `C:\PHP\php_errors.log`
+- Z-Push logs in `C:\z-push\log`
+- Verify PHP requirements:
+  ```cmd
+  php -m
+  ```
+
+
 # Prior to 2.7.0 
+
+> **Historical:** this section describes the Kopano package repositories for Z-Push 2.3 to 2.6. They are no longer maintained and `download.kopano.io` may no longer serve them. Z-Push 2.7 is distributed through [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases).
 
 Until version 2.2.x Z-Push was officially only distributed as a tarball. This source tarball will be further maintained for Z-Push 2.3, but it's highly recommended to use the newly available repositories and packages instead. If you are looking for the tarball, scroll to the end of the page. Starting with Z-Push 2.4.0 there won't be tarball releases.
 ## Repository
@@ -904,11 +912,11 @@ Assuming that Apache is your webserver and you want to install basic Z-Push with
 
 ### From Source
 
-If you really want to install from the source tarball, the download is available here: http://z-push.org/download/
+For Z-Push 2.7 and later, download the source from [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases).
 
-For information on how to install from source, please consult the INSTALL file in the tarballs main directory.
+For information on how to install from source, see [Installation from source](https://github.com/Z-Hub/Z-Push/wiki/Installation-from-source).
 
-Instead of using the tarball or packages you can also use Z-Push from our GIT. See [how to get the latest Z-Push code from GIT.]()
+Instead of using the tarball you can also use Z-Push from GIT: `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git` for the stable 2.7 code, or the default `develop` branch for the latest development code.
 
 ## Speed optimizations
 ### Opcache
@@ -922,7 +930,7 @@ The file state machine is used by default. It's the easiest to setup and fits mo
 
 There are a few downsides to the file state-machine, e.g. they are not clusterable. Some admins use NFS to share the states between several machines, which is required if you run several z-push systems and users can connect to any of them (like with a round-robin load balancer without session stickiness). NFS works but has some issues with stability. In this scenario we strongly recommend the usage of the sql state machine.
 
-More about state machines here: [State Machines]()
+More about state machines here: [State Machines](https://github.com/Z-Hub/Z-Push/wiki/State-Machines)
 ### Inter process communication (IPC)
 
 By default Z-Push installs the shared-memory IPC provider. It's the easiest to setup and a well fit for the most installations.
@@ -940,8 +948,8 @@ It's not ideal if the IPC data is lost (e.g. when restarting the memcache servic
 If your Z-Push server is running out of memory handling Z-Push requests, you should immediately switch to memcache IPC (can be running on the same system). There will be no downtime for users.
 Related configuration topics
 
-* [Set Timezone]()
-* [Mobile Policies]()
-* [State Machines]()
-* [Fail2Ban support]()
-* [Syslog Integration]()
+* [Set Timezone](https://github.com/Z-Hub/Z-Push/wiki/Set-Timezone)
+* [Mobile Policies](https://github.com/Z-Hub/Z-Push/wiki/Mobile-Policies)
+* [State Machines](https://github.com/Z-Hub/Z-Push/wiki/State-Machines)
+* [Fail2Ban support](https://github.com/Z-Hub/Z-Push/wiki/Fail2Ban-support)
+* [Syslog Integration](https://github.com/Z-Hub/Z-Push/wiki/Syslog-Integration)
