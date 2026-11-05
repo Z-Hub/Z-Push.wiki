@@ -1,6 +1,23 @@
 ## Current Releases
 
-Are available on Github https://github.com/Z-Hub/Z-Push/releases
+Are available on GitHub: https://github.com/Z-Hub/Z-Push/releases
+
+The current stable series is **2.7**, maintained in the [`release/2.7`](https://github.com/Z-Hub/Z-Push/tree/release/2.7) branch. The latest release is **2.7.7**. What changed in each release is listed in the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog).
+
+| Version | Released |
+|---|---|
+| 2.7.7 | October 2026 |
+| 2.7.6 | July 2025 |
+| 2.7.5 | November 2024 |
+| 2.7.4 | August 2024 |
+| 2.7.3 | May 2024 |
+| 2.7.2 | April 2024 |
+| 2.7.1 | October 2023 |
+| 2.7.0 | April 2023 |
+
+New development happens in the [`develop`](https://github.com/Z-Hub/Z-Push/tree/develop) branch. Features that are only in `develop` are marked **develop (not in 2.7)** on the wiki pages and in the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog#develop-not-in-27).
+
+Security issues are handled as described in [SECURITY.md](https://github.com/Z-Hub/Z-Push/blob/develop/SECURITY.md).
 
 ## Previous Releases
 
