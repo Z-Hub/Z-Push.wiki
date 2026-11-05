@@ -1,107 +1,61 @@
-This page will give you some advise how to install Z-Push from source ([GIT]()) or from the distributed tarball.
+This page will give you some advise how to install Z-Push from source ([GIT](https://github.com/Z-Hub/Z-Push)) or from a release download.
 
 # Requirements
 
-Z-Push 2.3 runs only on PHP 5.4 or later
-A PEAR dependency as in previous versions does not exist in Z-Push 2.
+Z-Push 2.7 requires PHP 7.4 or later, and runs on PHP 8. A PEAR dependency as in previous versions does not exist in Z-Push 2.
 
-The PHP version requirement is met in these distributions and versions (or later).
-Debian 	7.0 and later
-Ubuntu 	14.04 and later
-RHEL/CentOS	6 and later
-Fedora	23 and later
-OpenSuse	13.2 and later
-SLES	12 and later
+> **Planned:** PHP 8.3 as the minimum version for the next major release (2.8), see the [Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap).
 
-If your distribution is not listed here, you can check which PHP version
-
-is default for it at http://distrowatch.com/.
-
-For other relevant information related to distributions supported by Kopano/Zarafa please check the according admin manual.
 # Additional php packages
 
-To use the full featureset of Z-Push 2.3 and the z-push-top command line utility, additional php packages are required. These provide SOAP support, access to process control and shared memory.
+To use the full featureset of Z-Push and the z-push-top command line utility, additional php packages are required. These provide SOAP support, access to process control and shared memory.
 
 Depending on the features you want to use, different packages are required. These packages vary in names between the distributions.
 
-Dependencies for Z-Push
-All	
-
-php-cli
-
-php-soap 
-Suse (SLES & OpenSuse)	
-
-php-soap
-
-php-pcntl
-
-php-posix
-
-php-mbstring
-
-RHEL based systems
-
-(incl. CentOS)
-	
-
-php-cli
-
-php-soap
-
-php-process
-
-php-mbstring
-
-
-* In order to install these packages you need to add an extra channel subscription.
-
+| Distribution | Dependencies for Z-Push |
+|---|---|
+| All | php-cli, php-soap, php-mbstring |
+| Debian and Ubuntu | php-cli, php-soap, php-mbstring, php-curl, php-intl (see [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation#z-push-on-ubuntu-2204)) |
+| Suse (SLES & OpenSuse) | php-soap, php-pcntl, php-posix, php-mbstring |
+| RHEL based systems (incl. CentOS) | php-cli, php-soap, php-process, php-mbstring |
 
 To use the shared memory IPC Provider, install:
-Debian, Ubuntu, RHEL/Centos	no additional packages (but the above)
-On Suse (SLES & OpenSuse)	
 
-php-sysvshm
-
-php-sysvsem
-
- 
+| Distribution | Packages |
+|---|---|
+| Debian, Ubuntu, RHEL/CentOS | no additional packages (but the above) |
+| Suse (SLES & OpenSuse) | php-sysvshm, php-sysvsem |
 
 To use the memcached IPC Provider, install:
-Debian, Ubuntu, Suse (SLES & OpenSuse)	php-memcached
 
-RHEL based systems
-
-(incl. CentOS)
-	
-
-php-pecl-memcached
+| Distribution | Packages |
+|---|---|
+| Debian, Ubuntu, Suse (SLES & OpenSuse) | php-memcached |
+| RHEL based systems (incl. CentOS) | php-pecl-memcached |
 
 The memcache deamon is also required, normally it's available in the memcached package.
 
- 
-
-Most backends have own requirements, like Kopano/Zarafa depends on php-mapi while the IMAP backend depends on php-imap. See dependencies for each backend you plan to use individually.
+Most backends have own requirements, like Kopano/Zarafa depends on php-mapi while the IMAP backend depends on php-imap (PHP's `imap` extension, which is not part of PHP 8.4 and later). See dependencies for each backend you plan to use individually, e.g. `src/backend/imap/REQUIREMENTS`.
 
  
 # How to install
 ## 1. Extraction / getting sources
 
-To install Z-Push, simply untar the z-push archive, e.g. with:
+Download a release from [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases) and extract it, e.g. with:
 
-    tar -xzvf z-push-[version].tar.gz
+    tar -xzvf Z-Push-[version].tar.gz
 
-The tar contains a folder which has the following structure:
+or get the code with GIT:
 
-    z-push-[version]
+    git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git
 
-The contents of the archive are similar to the content of a GIT checkout.
-The only difference is that in GIT you will find three directories "src", "tools" and "config".
-Contents of the "src" directory are located directly in the z-push-[version] folder, "tools" is a subdirectory of it.
-The "config" directory of GIT is not being distributed in the tarball. 
+A plain `git clone` checks out the `develop` branch, which has the features marked **develop (not in 2.7)** on this wiki but is not a release.
+
+Both contain the directories "src", "tools", "config" and "man". The contents of "src" are Z-Push itself. "config" has example web server configurations (Apache, Nginx, lighttpd) and logrotate files, and "tools" has additional scripts such as gab2contacts and the state migration tools.
+
 ## 2. Directories
 
-The contents of this folder should be copied to /usr/share/z-push.
+The contents of the "src" folder should be copied to /usr/share/z-push.
 In a case that /usr/share/z-push does not exist yet, create it with:
 
     mkdir -p /usr/share/z-push
@@ -110,7 +64,7 @@ The directory should be owned by the webuser, e.g. apache or www-data depending 
 
     chown -R apache: /usr/share/z-push
 
-    cp -R z-push-[version]/* /usr/share/z-push/
+    cp -R Z-Push-[version]/src/* /usr/share/z-push/
 
  
 
@@ -120,7 +74,7 @@ The locations can be changed in the configuration file. See next section on othe
 
 Make sure that these directories exist and are writable for your webserver process.
 If you don't want to use the file statemachine (default) you don't need to create the state
-directory. More information on the different state machines is available here: State Machines
+directory. More information on the different state machines is available here: [State Machines](https://github.com/Z-Hub/Z-Push/wiki/State-Machines)
 
 Either change the owner of these directories to the UID of your apache process or
 make the directories world writable :
@@ -163,7 +117,7 @@ Another possibility is to add this line to z-push.conf file inside the directory
 
 You have to reload your webserver after making these configurations.
 
-It's known that other webservers like nginx also work with Z-Push. Please feel free to contribute configuration steps and file in our wiki.
+Example configurations for Apache, Nginx and lighttpd are in the "config" directory. For Nginx, see also [Nginx configuration](https://github.com/Z-Hub/Z-Push/wiki/Nginx-configuration).
 
 **WARNING**
 
@@ -173,38 +127,11 @@ You CANNOT simply rename the z-push directory to Microsoft-Server-ActiveSync. Th
 
  
 
-Lastly, make sure that PHP has the following settings:
-```
-php_flag magic_quotes_gpc off
-php_flag register_globals off
-php_flag magic_quotes_runtime off
-php_flag short_open_tag on
-```
-You can set this in the httpd.conf, in php.ini or in an .htaccess file in the root of z-push.
-
-If you have several php applications on the same system, you could specify the
-z-push directory so these settings are considered only there.
-```
-<Directory /usr/share/z-push>
-
-php_flag magic_quotes_gpc off
-php_flag register_globals off
-php_flag magic_quotes_runtime off
-php_flag short_open_tag on
-
-</Directory>
-```
- 
-
-If you don't set this up correctly, you will not be able to login correctly via z-push.
+The PHP settings `magic_quotes_gpc`, `register_globals`, `magic_quotes_runtime` and `safe_mode`, which older versions of this page asked for, no longer exist in PHP 7.4 and later, so they don't need to be set.
 
 Please also set a memory_limit for php to 128M or higher in your php.ini.
 
-Z-Push writes files to your file system like logs or data from the FileStateMachine (which is default). In order to make this possible, you either need to disable the php-safe-mode in php.ini or .htaccess with 
-
-`php_admin_flag safe_mode off`
-
-or configure it accordingly, so Z-Push is allowed to write to the log and state directories.
+Z-Push writes files to your file system like logs or data from the FileStateMachine (which is default), so the web server user must be allowed to write to the log and state directories.
 
 After doing this, you should be able to synchronize with your mobile device.
 ## Tools
@@ -227,13 +154,19 @@ With these symlinks in place the cli tools can be accessed from any directory an
 
 The usage of the tools is explained here:
 
-[Tools: z-push-top](ools: z-push-top)[ools: z-push-top](https://kb.kopano.io/display/ZP/Tools%3A+z-push-top)
+[Tools: z-push-top](https://github.com/Z-Hub/Z-Push/wiki/Tools-%E2%80%90-z-push-top)
 
-[Tools: z-push-admin](https://kb.kopano.io/display/ZP/Tools%3A+z-push-admin)
+[Tools: z-push-admin](https://github.com/Z-Hub/Z-Push/wiki/Tools-%E2%80%90-z-push-admin)
 
 ## Upgrade
 
 Upgrading to a newer Z-Push version follows the same path as the initial installation.
+### Upgrading within 2.7, and from 2.6 to 2.7
+
+Within 2.7 (e.g. 2.7.6 to 2.7.7), replace the Z-Push files and keep your config files and the state directory. Compare your `config.php` and the backend `config.php` files with the new ones, as new settings are added in some releases. Check the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog) before upgrading.
+
+From 2.6, keep the states and run `z-push-admin -a fixstates` after the upgrade. Check that your PHP version is 7.4 or later.
+
 ### Upgrading from 1.4 to 1.4.1
 
 When upgrading to a new minor version e.g. from Z-Push 1.4 to Z-Push 1.4.1, the existing Z-Push directory can be overwritten when extracting the archive. When installing a new major version it is recommended to extract the tarball to another directory and to copy the state from the existing installation.
@@ -255,7 +188,7 @@ States of Z-Push 2.0 and Z-Push 2.1 are not compatible. A state migration script
 
 When upgrading your states from Z-Push 2.2.x to 2.3 it's required to run z-push-admin -a fixstates once to ensure state compatibility.
 
-See detailed instruction here: [Upgrade to Z-Push 2.3](https://kb.kopano.io/display/ZP/Upgrade+to+Z-Push+2.3)
+See detailed instruction here: [Upgrade to Z-Push 2.3](https://github.com/Z-Hub/Z-Push/wiki/Upgrade-to-Z-Push-2.3)
 
 
 **Important**
