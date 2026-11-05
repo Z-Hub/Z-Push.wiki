@@ -16,18 +16,20 @@ Usage:
     z-push-admin.php -a ACTION [options]
  
 Parameters:
-    -a list/lastsync/wipe/remove/resync/clearloop/fixstates/addshared/removeshared/listshares
+    -a list/lastsync/listdetails/wipe/remove/resync/clearloop/fixstates/addshared/removeshared/listshares
     [-u] username
     [-d] deviceid
     [-t] type   the following types are available: 'email', 'calendar', 'contact', 'task', 'note', 'hierarchy' of 'gab' (for KOE) or a folder id.
     [--shared|-s]   show detailed information about shared folders of a user in list.
     [--days-old] n  show or remove profiles older than n days with lastsync or remove. n must be a positive integer.
+    [--devicedriven]    execute the fixstates device driven. Recommended for specific enviroments with high traffic.
  
 Actions:
     list                     Lists all devices and synchronized users.
     list -u USER                 Lists all devices of user USER.
     list -d DEVICE               Lists all users of device DEVICE.
     lastsync                 Lists all devices and synchronized users and the last synchronization time.
+    listdetails              Lists all synchronized devices-users and their details in a tab separated list.
     wipe -u USER                 Remote wipes all devices of user USER.
     wipe -d DEVICE               Remote wipes device DEVICE.
     wipe -u USER -d DEVICE           Remote wipes device DEVICE of user USER.
@@ -43,6 +45,7 @@ Actions:
     clearloop                Clears system wide loop detection data.
     clearloop -d DEVICE -u USER      Clears all loop detection data of a device DEVICE and an optional user USER.
     fixstates                Checks the states for integrity and fixes potential issues.
+    fixstates -u USER            Checks the states for integrity and fixes potential issues of user USER.
  
     addshared -u USER -d DEVICE -n FOLDERNAME -o STORE -t TYPE -f FOLDERID -g FLAGS
                          Adds a shared folder for a user.
@@ -51,7 +54,8 @@ Actions:
                          TYPE is the folder type of the shared folder (possible values above, except 'hierarchy' and 'gab').
                          FOLDERID is the id of shared folder.
                          FLAGS is optional (default: '0'). Make sure you separate -g and value with "=", e.g. -g=4.
-                         Possible values for FLAGS: 0(none), 1 (Send-As from this folder), 4 (show calendar reminders for this folder), 5 (combination of Send-as and calendar reminders).
+                         Possible values for FLAGS: 0(none), 1 (Send-As from this folder), 4 (show calendar reminders for this folder), 8 (don't send notification emails for changes
+                         if the folder is read-only) and all bitwise or combinations of these flags.
     removeshared -u USER -d DEVICE -f FOLDERID
                          Removes a shared folder for a user.
                          USER is required. If no DEVICE is given, the shared folder will be removed from all of the devices of the user.
@@ -145,6 +149,13 @@ Device id                           Synchronized user              Last sync tim
 
 For the second device id is listed twice, as two users have a profile on the same device. The last sync time indicates when changes were sent to the device for the last time. If it is displayed as never the device did never complete the synchronization cycle or a resync was requested for this device but the device did not connect again to perfom this action (or was unable to perform).
 
+## Action: listdetails
+
+Lists every synchronized device and user on one tab separated line each, so the output can be read by other scripts. The columns are: device id, synchronized user, last sync time, device type, user agent, device model, device OS, ActiveSync version, KOE version, total, synchronized and not synchronized folders, shared/impersonated folders, ignored messages and KOE inactive. `--days-old` works here as with `lastsync`.
+```
+root@www:~# z-push-admin -a listdetails
+```
+
 ## Action: wipe
 
 Executes a remote wipe on the device, equivalent to a factory reset. The remote wipe is just an ActiveSync policy. The wipe itself is executed by the ActiveSync software used on the device. Native apps perform a factory reset while 3rd party ActiveSync applications (like TouchDown or RoadSync) only drop the ActiveSync profile, not affecting other settings on the mobile.
@@ -216,6 +227,8 @@ In Z-Push 2.3 a new meta state for the hierarchy was introduced, which is not av
 
 In general the execution of fixstates should only take a couple of seconds or one minute or two depending on the amount of devices and states on the system.
 
+`-u USER` limits the check to the states of one user. On systems with a lot of traffic, `--devicedriven` runs fixstates device by device (it can't be combined with `-u`).
+
 ## Action: addshared
 
 Adds a shared folder for a user. This action requires several parameters to be set:
@@ -232,7 +245,7 @@ Adds a shared folder for a user. This action requires several parameters to be s
 
 -d deviceid (optional) - the shared folder will be added for the specific device.
 
--g flags (optional) - possible values for FLAGS: 0 (none), 1 (Send-As from this folder), 4 (show calendar reminders for this folder), 5 (combination of Send-as and calendar reminders).
+-g flags (optional) - possible values for FLAGS: 0 (none), 1 (Send-As from this folder), 4 (show calendar reminders for this folder), 8 (don't send notification emails for changes if the folder is read-only), and any combination of these added together, e.g. 5 for Send-As and calendar reminders.
 
 ## Action: removeshared
 
