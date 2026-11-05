@@ -5,11 +5,11 @@ Do you have questions/problems/feature requests not mentioned here? Please head 
 # Development
 ### How is development organised?
 
-Please refer to [Development]() for more information.
+Development happens on GitHub at https://github.com/Z-Hub/Z-Push. Please refer to [Development](https://github.com/Z-Hub/Z-Push/wiki/Development) and the [Development Guidelines](https://github.com/Z-Hub/Z-Push/wiki/Development-Guidelines) for more information.
 
 ### Where can I create an account for the Z-Push issue tracker?
 
-Registration to the z-hub.io infrastructure if open and an account can be created at https://jira.z-hub.io/secure/Signup!default.jspa. This account is valid for all services published unter the z-hub.io domain (Wiki, Jira, Stash).
+The issue tracker is on GitHub: https://github.com/Z-Hub/Z-Push/issues. A GitHub account is all you need. The old z-hub.io services (Jira, Wiki, Stash) are no longer available.
 
 ### Where can I find a roadmap/upcoming features?
 
@@ -17,27 +17,23 @@ Please refer to [Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap) for more
 
 ### Where can I get the latest development shapshot?
 
-Please refer to [How to get the latest Z-Push code from GIT]() for more information.
-
-You can also use the develop (nighly) repository, see [Installation]() for more information.
+The `develop` branch on GitHub has the latest code: `git clone https://github.com/Z-Hub/Z-Push.git`. For the stable 2.7 code use `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git`. See [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation) for more information.
 
 ### Where do I reports bugs and issues?
 
-The issue tracker at [jira.z-hub.io]() is primarily meant for development tickets. Please report issues over at [the Z-Push forum](). If you are a Zarafa customer you can also report your issues at their supportdesk available on https://portal.zarafa.com/. 
+Please report bugs at https://github.com/Z-Hub/Z-Push/issues, and ask questions at [the Z-Push forum](https://github.com/Z-Hub/Z-Push/discussions). Security issues are handled as described in [SECURITY.md](https://github.com/Z-Hub/Z-Push/blob/develop/SECURITY.md).
 
 # General
 
 ### Add CalDAV and CardDAV backends
 
-CalDAV and CardDAV are available already in our [develop branch]() and is available in Z-Push 2.3.0.
+CalDAV and CardDAV backends are available since Z-Push 2.3.0.
 
 ### Attachments for tasks and calendar entries
 
-This is a limitation of the ActiveSync Protocol. This will be possible in ActiveSync 16 for calendars. We will implement this in the future.
+This is a limitation of the ActiveSync Protocol before version 16, which adds attachments for calendar entries.
 
-Error rendering macro 'jira'
-
-Unable to locate Jira server for this macro. It may be due to Application Link configuration.
+> **develop (not in 2.7):** ActiveSync 16.0 and 16.1 support is in the `develop` branch.
 
 ### Consume less load/resources on (web)server
 
@@ -45,17 +41,15 @@ For the 2.3 release we implemented some architecture changes which will result i
 
 ### Easier configuration for shared folders, preferably user based configuration
 
-This is possible via the [Z-Push webservice]() in Z-Push 2.3.0. We still lack a frontend to support this, but this will be possible with the WebApp MDM plugin of Zarafa in the future.
+This is possible via the [Z-Push webservice](https://github.com/Z-Hub/Z-Push/wiki/Webservice) in Z-Push 2.3.0. We still lack a frontend to support this, but this will be possible with the WebApp MDM plugin of Zarafa in the future.
 
 ### Packages/Repositories for easier installation
 
-Packages and Repositories are available, see more information here: [Installation]()
+The Kopano package repositories (2.3 to 2.6) are no longer maintained. Z-Push 2.7 is distributed through [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases), and some distributions package it themselves. See [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation).
 
-### PHP 7 support
+### PHP 7 and PHP 8 support
 
-We are already working on PHP 7 support. It's will be part of a minor release of Z-Push 2.3.x. This depends on user feedback. Please see more information in the ticket.
-
-Unable to locate Jira server for this macro. It may be due to Application Link configuration.
+Z-Push 2.7 requires PHP 7.4 or later and runs on PHP 8. The IMAP backend needs PHP's `imap` extension, which is not part of PHP 8.4 and later.
 
 ### Support for Evolution and native OSX applications
 
@@ -63,9 +57,9 @@ These applications are using Exchange Web Services (EWS) instead of ActiveSync t
 
 ### Support for latest ActiveSync protocol
 
-We are currently investigating the required changes and additions for ActiveSync 16 support.
+Z-Push 2.7 supports ActiveSync up to 14.1.
 
-Unable to locate Jira server for this macro. It may be due to Application Link configuration.
+> **develop (not in 2.7):** ActiveSync 16.0 and 16.1 support is in the `develop` branch.
 
 # Outlook support
 
@@ -79,7 +73,7 @@ These can mostly be divide into 3 categories: Green, Yellow and Red.
     No out of office support
     No Free/Busy support
 
-These are working with Z-Push 2.3.0 using the [Configuring GAB-Sync for Kopano OL Extension]().
+These are working with Z-Push 2.3.0 using the Kopano OL Extension (KOE), see [Configuring GAB-Sync for Kopano OL Extension](https://web.archive.org/web/2023*/https://kb.kopano.io/display/ZP/Configuring+GAB-Sync+for+Kopano+OL+Extension) (Internet Archive).
 
 ## Category Yellow- Doable, but with technical challenges. We are trying/investigating but can no make concrete statements at this moment.
 
@@ -94,11 +88,11 @@ This is something that needs to be solved in a bigger picture (WebApp + z-push).
 
 ### No sharing capabilities
 
-In the near feature it will be possible to open single folders of other users. Keep looking for updates of the  [Configuring GAB-Sync for Kopano OL Extension]().
+In the near feature it will be possible to open single folders of other users. Keep looking for updates of the Kopano OL Extension.
 
 ### No notes support
 
-Notes support is available in ActiveSync, but Outlook simply ignores Note folders. The [Configuring GAB-Sync for Kopano OL Extension]() enables Note support in Outlook 2013 and later.
+Notes support is available in ActiveSync, but Outlook simply ignores Note folders. The Kopano OL Extension enables Note support in Outlook 2013 and later.
 
 
 ## Category Red - These are limitations of the ActiveSync protocol or Outlook does not support them, not much we can do.
