@@ -1,6 +1,8 @@
 [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog)
 
-[Compatibility](https://web.archive.org/web/20221207043445/https://kb.kopano.io/display/ZP/Compatibility) (Internet Archive) 
+[Releases](https://github.com/Z-Hub/Z-Push/wiki/Releases)
+
+[Compatibility](https://github.com/Z-Hub/Z-Push/wiki/Compatibility) - older list in the [Internet Archive](https://web.archive.org/web/20221207043445/https://kb.kopano.io/display/ZP/Compatibility)
 
 [FAQ](https://github.com/Z-Hub/Z-Push/wiki/FAQ)
 
