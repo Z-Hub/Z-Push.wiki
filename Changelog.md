@@ -1,33 +1,57 @@
-Changes in each Z-Push release since 2.7.0, newest first. The full list of commits for a release is on GitHub, e.g. [2.7.6...2.7.7](https://github.com/Z-Hub/Z-Push/compare/2.7.6...2.7.7). Releases are listed at https://github.com/Z-Hub/Z-Push/releases.
+Changes in each Z-Push release since 2.7.0, newest first. The full list of commits for a release is on GitHub, e.g. [2.7.7...2.7.8](https://github.com/Z-Hub/Z-Push/compare/2.7.7...2.7.8). The 2.8 series was developed in the `develop` branch from 2.7.3: [2.7.3...2.8.0](https://github.com/Z-Hub/Z-Push/compare/2.7.3...2.8.0). Releases are listed at https://github.com/Z-Hub/Z-Push/releases.
 
-* [develop (not in 2.7)](#develop-not-in-27)
-* [2.7.7](#277) · [2.7.6](#276) · [2.7.5](#275) · [2.7.4](#274) · [2.7.3](#273) · [2.7.2](#272) · [2.7.1](#271) · [2.7.0](#270)
+* [2.8.0](#280)
+* [2.7.8](#278) · [2.7.7](#277) · [2.7.6](#276) · [2.7.5](#275) · [2.7.4](#274) · [2.7.3](#273) · [2.7.2](#272) · [2.7.1](#271) · [2.7.0](#270)
 * [2.6.3 and 2.6.4](#263)
 
-# develop (not in 2.7)
+# 2.8.0
 
-These changes are in the `develop` branch and not in any 2.7.x release. Some of them may still be backported to 2.7.
+Released December 2026. The first release of the 2.8 series. It includes all fixes from 2.7.4 to 2.7.8.
+
+**Before upgrading**
+
+* Z-Push 2.8 requires PHP 8.3 or later.
+* PHP's `imap` extension is no longer part of PHP from 8.4. Z-Push bundles php-imap2, which the IMAP backend uses when the extension isn't installed.
+* The IMAP backend announces ActiveSync 16.1. Some devices switch to 16.1 on their next sync; others keep their current version until the account is added again.
+* The new settings below are optional and default to the existing behaviour, so existing config files keep working.
 
 **New**
 
-* ActiveSync 16.0 and 16.1 support, including the Find command, locations and meeting response changes.
+* ActiveSync 16.0 and 16.1 support, including the Find command, drafts sync, locations and meeting response changes.
 * BackendIMAP: IMAP IDLE (RFC 2177) in ChangesSink for near-instant push, turned on with `IMAP_USE_IDLE` (default off). The IDLE connections follow the transport flags in `IMAP_OPTIONS`, and folders the server closes during a Ping are reopened.
 * BackendIMAP: `IMAP_RECEIVED` adds a `Received` header with the device's IP address to sent mail and drafts.
 * CalDAV and CardDAV: `CALDAV_PATH_INCLUDE`/`CALDAV_PATH_EXCLUDE` and `CARDDAV_PATH_INCLUDE`/`CARDDAV_PATH_EXCLUDE` filter the discovered calendars and address books.
 * `ICONV_OPTION` adds `//TRANSLIT` and/or `//IGNORE` when iconv converts to UTF-8.
 * z-push-top: light and dark colour modes, and start-up arguments (`wide`, `dark`, `light`, a number of seconds). See [Tools: z-push-top](https://github.com/Z-Hub/Z-Push/wiki/Tools-%E2%80%90-z-push-top).
+* BackendLDAP: `%d` (domain) in `LDAP_USER_DN`.
+* BackendIMAP: `IMAP_SMIME_ENCRYPTED_FULL_MESSAGE` (also in 2.7.8).
+* php-imap2 bundled for PHP 8.4 and later, and PEAR Mail 2.0.0.
 
 **Fixes**
 
-* MIME decoding: repeated single-instance headers are collapsed, and the last value is kept for repeated content headers.
-* Malformed dates no longer break `TimezoneUtil::MakeUTCDate`, and CalDAV skips the reminder and duration when a date can't be parsed.
 * BackendIMAP: the INTERNALDATE fallback for messages without a Date header uses the IMAP UID.
+
+# 2.7.8
+
+Released December 2026. The 2.7 series now receives security fixes only.
+
+* Security fix in the IMAP backend ([GHSA-rp38-7qr6-8x6g](https://github.com/Z-Hub/Z-Push/security/advisories/GHSA-rp38-7qr6-8x6g)). Upgrading is recommended.
+
+**New**
+
+* BackendIMAP: `IMAP_SMIME_ENCRYPTED_FULL_MESSAGE` sends encrypted S/MIME messages to the device whole, instead of only their headers (default `false`). iOS 12 and later need it to decrypt messages.
+
+**Fixes**
+
+* Malformed dates no longer break `TimezoneUtil::MakeUTCDate`, and CalDAV skips the reminder and duration when a date can't be parsed.
+* MIME decoding: repeated single-instance headers are collapsed, and the last value is kept for repeated content headers.
 
 # 2.7.7
 
 Released October 2026.
 
 * Security fixes. Upgrading is recommended.
+* CalDAV and CardDAV verify the DAV server's TLS certificate. `DAV_SSL_VERIFY` in `config.php` sets this: `DAV_SSL_VERIFY_AUTO` (default) verifies it except for a server on localhost, `DAV_SSL_VERIFY_ON` always verifies it, and `DAV_SSL_VERIFY_OFF` doesn't (not recommended).
 
 **Fixes**
 
@@ -138,4 +162,3 @@ IpcMemcachedProvider: Increase maxWaitCycles value
 
 [ZP-1624]()	
 1 year custom sync filter type support
-
