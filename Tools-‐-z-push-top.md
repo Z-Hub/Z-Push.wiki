@@ -8,7 +8,7 @@ On busy systems the data collection for z-push-top can be turned off, see [Disab
 
 In 2.7, z-push-top takes no arguments.
 
-> **develop (not in 2.7):** z-push-top accepts arguments to start in a specific way. `-h` or `--help` prints them.
+> **2.8 (not in 2.7):** z-push-top accepts arguments to start in a specific way. `-h` or `--help` prints them.
 >
 > ```
 > Usage:      z-push-top.php  [[wide|dark|light|10]..]
@@ -33,7 +33,7 @@ While z-push-top is running, type one of these actions and press Enter. `h` or `
 | `l:STR` or `log:STR` | Issues `less +G` on the logfile, after grepping on the optional STR. |
 | `t:STR` or `tail:STR` | Issues `tail -f` on the logfile, grepping for optional STR. |
 | `e:STR` or `error:STR` | Issues `tail -f` on the error logfile, grepping for optional STR. |
-| `c` or `color` | **develop (not in 2.7):** Toggles between light and dark colour mode. |
+| `c` or `color` | **2.8 (not in 2.7):** Toggles between light and dark colour mode. |
 | `r` or `reset` | Resets 'wide' or 'filter'. |
 | `o:` or `option:` | Sets display options, see below. |
 
@@ -60,4 +60,4 @@ Every line fits a color scheme.
 
 Every line transitions between the colors. When something was logged to z-push-top (the "additional information" is generally updated) the process is shown in bold white. Shortly after (1 second later) it becomes plain white and stays that way, up to more 6 seconds ago if no other update occurs. After these 6 seconds the process becomes red. This could happen e.g. when streaming a large attachment or email to a mobile with a low bandwidth connection. This could take up to several minutes. Normally these connections become white again or gray after this job is done. When a process is red the last "additional information" part gives a clue what the process did/was doing last. Connections that stay red for a longer period of time indicate that there is a problem. An unexpected error could have been occurred. You could check for your process list still contains the PID, if perhaps the CPU load is unusually high (for a longer period of time) or if there are any log entries in the Z-Push or Apache (error) log.
 
-> **develop (not in 2.7):** the scheme above is the light colour mode. The dark mode (`dark` argument or the `c` action) uses colours that are easier to read on a dark terminal background.
+> **2.8 (not in 2.7):** the scheme above is the light colour mode. The dark mode (`dark` argument or the `c` action) uses colours that are easier to read on a dark terminal background.
