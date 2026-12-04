@@ -1,15 +1,15 @@
 This is still a work in progress as the community evolves
 
-* [Z-Push on Ubuntu 22.04](#z-push-on-ubuntu-2204)
+* [Z-Push on Ubuntu 24.04](#z-push-on-ubuntu-2404)
 * [Z-Push on Mail-in-a-Box](#z-push-on-mail-in-a-box)
 * [Z-Push on Zimbra 8.8.15 Rocky 8](#z-push-on-zimbra-8815-rocky-8)
 * [Z-Push on Windows](#z-push-on-windows)
 * [Prior to 2.7.0](#prior-to-270)
 
 
-# Z-Push on Ubuntu 22.04
+# Z-Push on Ubuntu 24.04
 
-These steps also work on Ubuntu 24.04 (PHP 8.3).
+Ubuntu 24.04 comes with PHP 8.3, which Z-Push 2.8 requires. The same steps work on Ubuntu 22.04 (PHP 8.1) with Z-Push 2.7, e.g. 2.7.8.
 
 ## update packages
 
@@ -40,7 +40,7 @@ imap
 sudo apt -y install php-imap
 ```
 
-The IMAP backend needs PHP's `imap` extension. It is packaged for PHP up to 8.3; from PHP 8.4 it is no longer part of PHP.
+PHP's `imap` extension is packaged for PHP up to 8.3; from PHP 8.4 it is no longer part of PHP. Z-Push 2.8 uses the bundled php-imap2 when the extension isn't installed, so `php-imap` can be left out. Z-Push 2.7 needs the extension.
 
 caldav
 ```
@@ -69,20 +69,20 @@ sudo chmod 755 /usr/local/lib/z-push/ /var/log/z-push
 
 Find out the URL for the latest Z-Push from here: https://github.com/Z-Hub/Z-Push/releases/latest
 
-Once you have the URL, go to your server, download, extract and copy to /usr/local/lib/z-push, e.g. for 2.7.7:
+Once you have the URL, go to your server, download, extract and copy to /usr/local/lib/z-push, e.g. for 2.8.0:
 ```
-wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.7.tar.gz
+wget -O z-push.tar.gz https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.tar.gz
 tar xzvf z-push.tar.gz 
-sudo cp -r Z-Push-2.7.7/src/* /usr/local/lib/z-push/
+sudo cp -r Z-Push-2.8.0/src/* /usr/local/lib/z-push/
 ```
 
-or use git to get the latest 2.7 code
+or use git to get a release
 ```
-git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git
+git clone -b 2.8.0 https://github.com/Z-Hub/Z-Push.git
 sudo cp -r Z-Push/src/* /usr/local/lib/z-push/
 ```
 
-A plain `git clone` checks out the `develop` branch, which has the features marked **develop (not in 2.7)** on this wiki but is not a release.
+Use `-b release/2.7` for the 2.7 series (security fixes only). A plain `git clone` checks out the `develop` branch, which has the latest development code but is not a release.
 
 
 ## PHP FPM for Nginx/Apache
@@ -99,7 +99,7 @@ Setup chosen backends.
 
 # Z-Push on Mail-in-a-Box
 
-Mail-in-a-Box comes with Z-Push 2.7.0 (as at 8th Jul 2023)
+Mail-in-a-Box installs Z-Push as part of its setup. The version is set in its `setup/zpush.sh`.
 
 Installation instructions https://github.com/mail-in-a-box/mailinabox#installation
 Setup Guide https://mailinabox.email/guide.html
@@ -572,7 +572,7 @@ sudo -i -u zimbra /opt/zimbra/bin/zmcontrol restart
 
 ## Prerequisites
 - Windows Server 2016/2019/2022 or Windows 10/11
-- [PHP](https://windows.php.net/download/) 7.4 or later for Z-Push 2.7 (a supported PHP 8 version is recommended)
+- [PHP](https://windows.php.net/download/) 8.3 or later for Z-Push 2.8 (7.4 or later for Z-Push 2.7)
 - [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), as required by the PHP build
 - Web server (IIS or Apache)
 - MySQL/MariaDB (optional, for the SQL state machine)
@@ -580,8 +580,8 @@ sudo -i -u zimbra /opt/zimbra/bin/zmcontrol restart
 ## Installation Steps
 
 ### 1. Download Z-Push
-Download the latest release from [Z-Push GitHub Releases](https://github.com/Z-Hub/Z-Push/releases/latest), e.g. for 2.7.7:
-[https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.7.zip](https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.7.7.zip)
+Download the latest release from [Z-Push GitHub Releases](https://github.com/Z-Hub/Z-Push/releases/latest), e.g. for 2.8.0:
+[https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.zip](https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.zip)
 
 Extract the contents of the `src` folder to your web server directory (e.g., `C:\inetpub\wwwroot\z-push`).
 
@@ -627,7 +627,7 @@ mkdir C:\z-push\log
 
 ### 4. Install Backend
 For IMAP backend:
-1. Enable the `imap` extension in `php.ini` (it is not part of PHP 8.4 and later)
+1. On PHP 8.3, enable the `imap` extension in `php.ini` if you have it. It is not part of PHP 8.4 and later; Z-Push 2.8 then uses the bundled php-imap2. Z-Push 2.7 needs the extension.
 2. Edit `backend/imap/config.php`
 3. Set your IMAP server details
 
@@ -916,7 +916,7 @@ For Z-Push 2.7 and later, download the source from [GitHub Releases](https://git
 
 For information on how to install from source, see [Installation from source](https://github.com/Z-Hub/Z-Push/wiki/Installation-from-source).
 
-Instead of using the tarball you can also use Z-Push from GIT: `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git` for the stable 2.7 code, or the default `develop` branch for the latest development code.
+Instead of using the tarball you can also use Z-Push from GIT: `git clone -b 2.8.0 https://github.com/Z-Hub/Z-Push.git` for a release, `-b release/2.7` for the 2.7 series, or the default `develop` branch for the latest development code.
 
 ## Speed optimizations
 ### Opcache
