@@ -1,4 +1,4 @@
-> **develop (not in 2.7):** `IMAP_USE_IDLE` is only in the `develop` branch.
+> **2.8 (not in 2.7):** `IMAP_USE_IDLE` is available from Z-Push 2.8.0.
 
 `IMAP_USE_IDLE` in `src/backend/imap/config.php` sets how BackendIMAP waits for changes during a Ping.
 
