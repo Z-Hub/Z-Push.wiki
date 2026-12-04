@@ -17,7 +17,7 @@ Please refer to [Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap) for more
 
 ### Where can I get the latest development shapshot?
 
-The `develop` branch on GitHub has the latest code: `git clone https://github.com/Z-Hub/Z-Push.git`. For the stable 2.7 code use `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git`. See [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation) for more information.
+The `develop` branch on GitHub has the latest code: `git clone https://github.com/Z-Hub/Z-Push.git`. For a release use [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases) or its tag, e.g. `git clone -b 2.8.0 https://github.com/Z-Hub/Z-Push.git`. The 2.7 series (security fixes only) is in `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git`. See [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation) for more information.
 
 ### Where do I reports bugs and issues?
 
@@ -33,7 +33,7 @@ CalDAV and CardDAV backends are available since Z-Push 2.3.0.
 
 This is a limitation of the ActiveSync Protocol before version 16, which adds attachments for calendar entries.
 
-> **develop (not in 2.7):** ActiveSync 16.0 and 16.1 support is in the `develop` branch.
+> **2.8 (not in 2.7):** ActiveSync 16.0 and 16.1 support is available from Z-Push 2.8.
 
 ### Consume less load/resources on (web)server
 
@@ -45,11 +45,13 @@ This is possible via the [Z-Push webservice](https://github.com/Z-Hub/Z-Push/wik
 
 ### Packages/Repositories for easier installation
 
-The Kopano package repositories (2.3 to 2.6) are no longer maintained. Z-Push 2.7 is distributed through [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases), and some distributions package it themselves. See [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation).
+The Kopano package repositories (2.3 to 2.6) are no longer maintained. Z-Push 2.7 and 2.8 are distributed through [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases), and some distributions package it themselves. See [Installation](https://github.com/Z-Hub/Z-Push/wiki/Installation).
 
 ### PHP 7 and PHP 8 support
 
-Z-Push 2.7 requires PHP 7.4 or later and runs on PHP 8. The IMAP backend needs PHP's `imap` extension, which is not part of PHP 8.4 and later.
+Z-Push 2.8 requires PHP 8.3 or later. PHP's `imap` extension is not part of PHP 8.4 and later; without it the IMAP backend uses the bundled php-imap2.
+
+Z-Push 2.7 requires PHP 7.4 or later and runs on PHP 8. Its IMAP backend needs PHP's `imap` extension.
 
 ### Support for Evolution and native OSX applications
 
@@ -57,9 +59,7 @@ These applications are using Exchange Web Services (EWS) instead of ActiveSync t
 
 ### Support for latest ActiveSync protocol
 
-Z-Push 2.7 supports ActiveSync up to 14.1.
-
-> **develop (not in 2.7):** ActiveSync 16.0 and 16.1 support is in the `develop` branch.
+Z-Push 2.8 supports ActiveSync up to 16.1. Z-Push 2.7 supports ActiveSync up to 14.1.
 
 # Outlook support
 
