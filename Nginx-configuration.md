@@ -1,4 +1,4 @@
-Example Nginx configuration files are in the `config/nginx` directory of the Z-Push source. These are the files from Z-Push 2.7.7. `z-push.conf` goes into `/etc/nginx/sites-available/` (and is linked from `sites-enabled`), and the other two into `/etc/nginx/snippets/`. Edit them to fit your setup.
+Example Nginx configuration files are in the `config/nginx` directory of the Z-Push source. These are the files from Z-Push 2.8.0 (unchanged since 2.7.7). `z-push.conf` goes into `/etc/nginx/sites-available/` (and is linked from `sites-enabled`), and the other two into `/etc/nginx/snippets/`. Edit them to fit your setup.
 
 The snippet layout has been used since Z-Push 2.4.5 (ZP-1455, which also changed the ActiveSync location from a regex match to a faster prefix match). Since 2.7.7 the AutoDiscover location is a single case-insensitive match; earlier versions had three locations, one for each common spelling.
 
