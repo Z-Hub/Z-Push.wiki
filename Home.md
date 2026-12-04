@@ -1,9 +1,9 @@
 Welcome to the Z-Push wiki!
 
-These pages describe Z-Push **2.7**, the current stable series (latest release: 2.7.7). Features that are only in the `develop` branch, and not in any 2.7 release yet, are marked **develop (not in 2.7)**.
+These pages describe Z-Push **2.8**, the current stable series (latest release: 2.8.0). The 2.7 series receives security fixes only (latest release: 2.7.8). Features that are not in 2.7 are marked **2.8 (not in 2.7)**.
 
 * [Issues](https://github.com/Z-Hub/Z-Push/issues) and [Discussions](https://github.com/Z-Hub/Z-Push/discussions)
-* Get the code: `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git` for 2.7, or `git clone https://github.com/Z-Hub/Z-Push.git` for `develop`
+* Get the code: download a release from [GitHub Releases](https://github.com/Z-Hub/Z-Push/releases), or `git clone -b 2.8.0 https://github.com/Z-Hub/Z-Push.git` for 2.8.0, `git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git` for 2.7, or `git clone https://github.com/Z-Hub/Z-Push.git` for `develop`
 
 # Contents
 
