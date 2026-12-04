@@ -2,9 +2,7 @@ This page will give you some advise how to install Z-Push from source ([GIT](htt
 
 # Requirements
 
-Z-Push 2.7 requires PHP 7.4 or later, and runs on PHP 8. A PEAR dependency as in previous versions does not exist in Z-Push 2.
-
-> **Planned:** PHP 8.3 as the minimum version for the next major release (2.8), see the [Roadmap](https://github.com/Z-Hub/Z-Push/wiki/Roadmap).
+Z-Push 2.8 requires PHP 8.3 or later. Z-Push 2.7 requires PHP 7.4 or later, and runs on PHP 8. A PEAR dependency as in previous versions does not exist in Z-Push 2.
 
 # Additional php packages
 
@@ -35,7 +33,7 @@ To use the memcached IPC Provider, install:
 
 The memcache deamon is also required, normally it's available in the memcached package.
 
-Most backends have own requirements, like Kopano/Zarafa depends on php-mapi while the IMAP backend depends on php-imap (PHP's `imap` extension, which is not part of PHP 8.4 and later). See dependencies for each backend you plan to use individually, e.g. `src/backend/imap/REQUIREMENTS`.
+Most backends have own requirements, like Kopano/Zarafa depends on php-mapi while the IMAP backend uses php-imap (PHP's `imap` extension, which is not part of PHP 8.4 and later). From Z-Push 2.8 the IMAP backend uses the bundled php-imap2 when the extension isn't installed. See dependencies for each backend you plan to use individually, e.g. `src/backend/imap/REQUIREMENTS`.
 
  
 # How to install
@@ -47,9 +45,9 @@ Download a release from [GitHub Releases](https://github.com/Z-Hub/Z-Push/releas
 
 or get the code with GIT:
 
-    git clone -b release/2.7 https://github.com/Z-Hub/Z-Push.git
+    git clone -b 2.8.0 https://github.com/Z-Hub/Z-Push.git
 
-A plain `git clone` checks out the `develop` branch, which has the features marked **develop (not in 2.7)** on this wiki but is not a release.
+Use `-b release/2.7` for the 2.7 series (security fixes only). A plain `git clone` checks out the `develop` branch, which has the latest development code but is not a release.
 
 Both contain the directories "src", "tools", "config" and "man". The contents of "src" are Z-Push itself. "config" has example web server configurations (Apache, Nginx, lighttpd) and logrotate files, and "tools" has additional scripts such as gab2contacts and the state migration tools.
 
@@ -161,9 +159,13 @@ The usage of the tools is explained here:
 ## Upgrade
 
 Upgrading to a newer Z-Push version follows the same path as the initial installation.
+### Upgrading from 2.7 to 2.8
+
+Check that your PHP version is 8.3 or later. Replace the Z-Push files and keep your config files and the state directory. Compare your `config.php` and the backend `config.php` files with the new ones: the new settings in 2.8 are optional and default to the existing behaviour. The IMAP backend announces ActiveSync 16.1; some devices keep their current ActiveSync version until the account is added again. Check the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog#280) before upgrading.
+
 ### Upgrading within 2.7, and from 2.6 to 2.7
 
-Within 2.7 (e.g. 2.7.6 to 2.7.7), replace the Z-Push files and keep your config files and the state directory. Compare your `config.php` and the backend `config.php` files with the new ones, as new settings are added in some releases. Check the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog) before upgrading.
+Within 2.7 (e.g. 2.7.7 to 2.7.8), replace the Z-Push files and keep your config files and the state directory. Compare your `config.php` and the backend `config.php` files with the new ones, as new settings are added in some releases. Check the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog) before upgrading.
 
 From 2.6, keep the states and run `z-push-admin -a fixstates` after the upgrade. Check that your PHP version is 7.4 or later.
 
