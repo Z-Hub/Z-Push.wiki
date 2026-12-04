@@ -16,6 +16,11 @@ The current stable series, released from the [`develop`](https://github.com/Z-Hu
 
 Maintained in the [`release/2.7`](https://github.com/Z-Hub/Z-Push/tree/release/2.7) branch. It receives security fixes only. It requires PHP 7.4 or later. See [Releases](https://github.com/Z-Hub/Z-Push/wiki/Releases) and the [Changelog](https://github.com/Z-Hub/Z-Push/wiki/Changelog).
 
+# Planned
+
+* Removal of Kopano backend
+* PHP 9 deprecation cleanup
+
 # Earlier roadmap (Kopano)
 
 The roadmap kept by Kopano up to 2.6 is in the [Internet Archive](https://web.archive.org/web/2023*/https://kb.kopano.io/display/ZP/Roadmap). Its 3.0 plans included ActiveSync 16.0 and 16.1 support (in 2.8), refactoring `zpushdefs.php` and `mapiprovider.php`, a PHP 7.0 minimum (2.7 requires 7.4) and fewer static function calls.
